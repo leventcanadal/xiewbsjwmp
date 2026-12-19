@@ -1,7 +1,8 @@
-// Kitap Fiyat — Site sınaması / Sistem kontrolü (Scriptable) · sürüm 22.82
+// Kitap Fiyat — Site sınaması / Sistem kontrolü (Scriptable) · sürüm 22.85
 // BU DOSYA OTOMATİK BİRLEŞTİRİLDİ: kaynak/kurallar.json + kaynak/motor.js + kaynak/scriptable-kabuk.js
 // icon-color: orange; icon-glyph: magic;
-// Kitap Fiyat — Site sınaması / Sistem kontrolü (Scriptable) · sürüm 22.82
+// Kitap Fiyat — Site sınaması / Sistem kontrolü (Scriptable) · sürüm 22.83
+// Sürüm 22.83 · Ana 88 · iPad'de GÖRÜLMEDİ · Android'de denenmedi · BOŞ CEVAP YENİDEN DENEMESİ (bütün siteler). Neden [KANITLI iPad 22.82 Dost + Mac ölçümü]: Dost'un sunucusu 9-12 sn'de cevap veriyor; iPad'de «yalnız ad» aramasında sayfa «tamamlandı ama metin 0» kalıp 20 sn boşa gitti. Artık sayfa tamamlandı + metin yok + sitenin «sonuç yok/engel/hata» yazısı da yoksa AYNI adres bir kez yeniden denenir; hâlâ boşsa «sayfa yine boş» yazılır, ilan uydurulmaz; gerçek «sonuç yok» sayfası yeniden denenmez. Raporda «YENİDEN DENEME (22.83)» satırı çıkar.
 // Sürüm 22.82 · Ana 88 · iPad'de GÖRÜLMEDİ · Android'de denenmedi · FİYAT OKUMA DÜZELTMESİ (bütün siteler). Neden [KANITLI iPad 22.80/22.81 + Fatih'in 18.12 10:57 ekran kaydı]: Trendyol kartında «-14% 628,32 TL» 8,32 TL, «-11% 640 TL» 40 TL okunuyordu (kart fiyatı yüzde işaretinin hemen ardından gelince fiyatın ilk hanesi «yapışık indirim oranı» sanılıp atılıyordu). Artık rakamdan sonra gelen «%» (sonda duran yüzde) fiyatın başını yemez; öndeki «% 20 250 TL» ve «%201.599,92 TL» biçimleri eskisi gibi okunur.
 // Sürüm 22.81 · Ana 88 · iPad'de GÖRÜLMEDİ · Android'de denenmedi · İLAN LİSTESİ DEĞİŞMEZ (yalnız «Takım» satırı). Neden: iPad 22.80 «Sefiller» raporunda «Takım: en ucuz 8,32 TL Trendyol» yazıyordu (tek cilt en az 60 TL; kart metni raporda yoktu). (1) En ucuz takımın kart metni rapora yazılır. (2) Takım fiyatı sitelerde görülen en ucuz tek ciltten yarıdan fazla düşükse «fiyatı şüpheli» sayılır, en ucuz takım sayılmaz (gizlenmez, ayrı satırda).
 // Sürüm 22.80 · Ana 88 · iPad'de GÖRÜLMEDİ · Android'de denenmedi · İLAN LİSTESİ DEĞİŞMEZ (yalnız sekme ve rapor). (1) «Daha ucuz ama fiyatı doğrulanamadı» denetiminde (site başına en çok 10 sayfa) her ilan sayfasından sonra yalnız o sekme kapanır (eskiden hepsi işin sonunda). (2) «STOK SIRASI ÜST SINIR DOLDU» notu yalnız sınırın gerçek neden olduğu durumda yazılır (3 deneme sınırı dolduysa yazılmaz); uzun raporda önceki bölümden boş satırla ayrılır. (3) «sayfalar:» satırında ek not da 2400 harf sınırının içinde kalır; tek uzun kayıt da kesilir.
@@ -49,7 +50,7 @@
 // Sürüm 22.26 · Ana 18 · iPad'in Türkçe çevrimdışı hata yazısı ('İnternet bağlantısı çevrimdışı gözüküyor.', kod numarasız) artık tanınır; 22.24 yalnız 'görünüyor' biçimini arıyordu. Asıl kanıt yoklama olduğu için 22.24 sonucu etkilenmemişti. (Sürüm 22.25 · Ana 18 · iPad 22.24 testinde Wi-Fi kapalıyken arama 1 dakikadan uzun sürdü, ekranda bir şey çıkmadı. Artık bağlantı sitelerden ÖNCE yoklanır; iki adres de iki kez (3 sn arayla) açılmazsa siteler hiç açılmaz, hepsi ÇALIŞMADI [BAĞLANTI] döner ve raporda 'ÇEVRİMDIŞI (22.25)' satırı çıkar (birkaç saniye). Aynı satırda tek bir site adresiyle teşhis: iPad'de sayfa açılışı internetsizken reddediyor mu, askıda mı kalıyor. iPad kabuğunda yoklama, adreslerden biri 'var' deyince öteki beklenmeden döner. Yalnız 'yok' (iki adres de hata) bu yola girer; internet varken davranış 22.24 ile aynı. (Sürüm 22.24 · Ana 18 · İnternet kesintisi site sorunundan ayrılır ve site düzeni değişikliği işaretlenir (yalnız rapor bilgisi). (1) Çalışmayan ya da süre sınırında kesilen sitede motor bağlantıyı yoklar (iki bağımsız adres: Google generate_204 ve Apple hotspot-detect); ikisi de açılmıyorsa ya da sayfa hatası 'cihaz çevrimdışı' diyorsa site [BAĞLANTI] alır ve raporun başına 'BAĞLANTI SORUNU' satırı yazılır; arama başında da bir yoklama yapılır. (2) Sayfa 'cihaz çevrimdışı' hatasıyla hiç açılmadıysa 15 sn bekleme atlanır (internetsiz arama ~100 sn yerine ~10 sn). (3) Sayfa açıldı, site sonuç olduğunu yazıyor ya da sayfada fiyat var ama hiç ilan ayrılamadıysa [YAPI?] işareti: site düzeni değişmiş olabilir (tek arama kanıt değildir). Renk/etiket, sayaç, derece, puan, sıralama, eleme aynı. (Sürüm 22.23 · Ana 17 · Letgo'nun asıl nedeni bulundu (iPad 22.22 teşhisi): yazarlı aramada motor önce 'ad + yazar' sayfasını tutuyordu; Letgo bu sayfada '6 ilan bulundu' deyip kart göstermedi, daha geniş 'yalnız ad' sayfası ise '0 ilan bulundu' dedi ama dikkate alınmadı. Artık tutulan sayfada hiç ürün yoksa ve 'yalnız ad' sayfası kendisi 'sonuç yok' diyorsa SONUÇ YOK yazılır (bütün siteler; okunan ürün varsa etiket değişmez; 0 ürün tek başına 'yok' sayılmaz). Derece, puan, sıralama, eleme aynı. (Sürüm 22.22 · Ana 17 · Letgo teşhisi ve olası düzeltme: Letgo'da ürün yoksa ve 'yok' yazısı da yoksa sayfa sonuna kaydırılır, 3 sn sonra yeniden okunur (boş sonuç iletisi ancak görünür olunca çiziliyor olabilir); yazı çıkarsa SONUÇ YOK. Liste raporunda Letgo ÇALIŞMADI ise 'TEŞHİS (22.22)' satırları: tarayıcı genişliği ve kimliği (UA), sayfa kodunda (HTML) 'yok' izleri, sayfanın görünen metninin tamamı. Neden: Fatih'in Safari ekranı (masaüstü görünüm) 'aramanızda 0 ilan bulundu' ve 'İlan bulunamadı' gösteriyor; motorun sayfası 'Uygulamada Aç' ile başlıyor (telefon görünümü olabilir) ve 2603 harflik metinde bu yazılar yok. Derece, puan, sıralama, eleme aynı. (Sürüm 22.21 · Ana 17 · Letgo'da ilan olmayan kitap ÇALIŞMADI yerine SONUÇ YOK çıkar: sayfa hiç ürün vermediyse ve sitenin kendi "sonuç bulunamadı" yazısı ilk 15.000 harfte değil de sayfanın devamında geçiyorsa (kurallar.json "yokTumMetin", yalnız Letgo). Ürün yoksa ve yazı da yoksa ÇALIŞMADI kalır (0 ürün tek başına "yok" sayılmaz). Liste raporunda ÇALIŞMADI satırına sayfanın tamamındaki 'yok' yazısı ve ipuçları da yazılır (teşhis). Derece, puan, sıralama ve eleme aynı. (Sürüm 22.20 · Ana 16 · Rapordaki 'ilan yok' satırında ÇALIŞMADI olan sitenin nedeni artık kısa yazılır (ENGEL, sayfada görünen ilk metin, hata, yol, ürün sayısı). Letgo Şeyh Bedreddin Destanı'nda iki iPad raporunda nedensiz ÇALIŞMADI çıkmıştı; bulutta Letgo bot korumasına (Access Denied) takıldığı için neden ancak iPad'de görülebilir. Yalnız rapor metni; derece, puan, sıralama ve eleme aynı. (Sürüm 22.19 · Ana 16 · (1) 'EK YAZAR ADAYLARI' satırında ana listede karşılığı olan adayın yazımı kullanılır ("Ian Mcewan" yerine "Ian McEwan"). (2) 'Yazar adayı başına en ucuz ilan' bölümü ilk 10 adayla sınırlıydı; 10'un dışında kalan ama EK listede en az 2 siteyle desteklenen aday da artık en ucuz ilan satırı alır (22.18 iPad raporunda Ian McEwan 12. sıradaydı ve 80 TL'lik ilanı görünmedi). Yalnız rapor metni değişti; derece, puan, sıralama ve eleme aynı. (Sürüm 22.18 · Ana 16 · Yazarsız aramada Hepsiburada/Kitapseç/Trendyol/n11/Akakçe başlığındaki "Başlık - Yazar" deseni (örnek: "Yapı Kredi Yayınları Kefaret - Ian McEwan", ayraçsız Kitapseç: "Kefaret Ian McEwan Yapı Kredi Yayınları") rapora "EK YAZAR ADAYLARI (yalnız bilgi)" satırı olarak yazılır. Bu oylar AYRI alanda tutulur; derece, puan, sıralama, eleme ve "YAZAR SEÇİMİ GEREK" kararı değişmedi. Sayı, dizi adı, yayınevi ve baskı sözcüğü taşıyan parçalar aday sayılmaz. (Sürüm 22.17 · Ana 15 · Yazarsız aramada 'yazar adayı başına en ucuz ilan' bölümü artık 1 oylu adayları da kapsar (Ian McEwan gibi); yazar sanılan seri adı 'Solomon Creed' adayın yanında '(seri adı olabilir)' etiketi alır (aday silinmez, gerçek yazar tahmin edilmez). Sıralama ve elemeler değişmedi. (Sürüm 22.16 · Ana 15 · '+N aday daha' notunun yanına kalan yazar adaylarının adları ve oyları yazılır (22.15 iPad raporunda McEwan görünen 10 adayın içinde değildi; gizli 4 adayın içinde olup olmadığı bilinemiyordu). Sıralama ve elemeler değişmedi. (Sürüm 22.15 · Ana 15 · Yazarsız aramada yazar adayı satırı 6 yerine en çok 10 aday gösterir; fazlası "+N aday daha" notuyla bildirilir (adaya göre en ucuz ilan satırlarında da aynı). Sıralama ve elemeler değişmedi. (Sürüm 22.14 · Ana 14 · Yazarsız aramada aynı adla birden çok yazar varsa her yazar adayının en ucuz ilanı ayrı satırda (en çok 6 aday); gizlenen [ad eksik] ilanların başlıkları denetim satırı olarak; Hepsiburada kartı raporda 200 karaktere kadar; 'haber sayfası' kitap dışı. Sıralama ve elemeler değişmedi (yazarlı akış 22.11 ile aynı). (Sürüm 22.13 · Ana 14 · iPad 22.12 raporundan: Nadir/Kitantik'te 'Film Kartı/Sinema Kartı' kitap dışı elenir; Hepsiburada'da 'üzeri/kupon/indirim/kazanç/puan' sayıları fiyat sayılmaz (450 TL üzeri eşiği fiyat sanılıyordu); kart metnindeki yarım HTML etiketi de temizlenir; aynı yazarın farklı yazımları (H. R. Lenormand, Ian Mc Ewan) tek adayda birleşir; BKM ve Amazon kartından da yazar adayı oylanır. Yazarlı akış 22.11 ile aynı (48 akış, fark 0). (Sürüm 22.12 · Ana 14 · Yazarsız aramada yazar adayları: Nadir/Kitantik/yazar alanından yazar okunur, ilan satırına [yazar: …] yazılır, başlığı aynen uyan ilanlardan oylanıp raporda "YAZAR ADAYLARI" (+ "YAZAR SEÇİMİ GEREK") satırı çıkar; yazar ASLA tahminle uygulanmaz. Aranan addan ÖNCE gelen ve hiçbir yazar adayı/yayınevi ile açıklanmayan sözcüğü olan ilan [C] olur (+2, elenmez). Site başına bir örnek kart yazılır. (Sürüm 22.11 · Ana 14 · Yazar girilmediğinde ilan satırlarına kart metni de yazılır (otomatik yazar bulma için hangi sitede yazar nasıl görünüyor incelemesi); başka davranış değişmedi. (Sürüm 22.10 · Ana 14 · Hepsiburada kartında en küçük sayı en büyüğün %15'inden azsa (indirim/kampanya tutarı fiyat sanılıyordu) ilan elenmez, [kart içi fiyat şüpheli] işareti + 5 puan; kart metnindeki <img> etiketi temizlenir. (Sürüm 22.9 · Ana 14 · Bağımsız denetim düzeltmesi: [başka yazar] işareti yalnız yüksek güvenle (≥2 kişi-adı sözcüğü, yayınevi/rozet/Kolektif atılır, girilen yazarın hiçbir sözcüğü bitişik yazımda ya da yazım farkıyla bile yoksa); baş harf, Mc/De, Edip/Edib sorunları giderildi; bitişik yazarlı BKM kartı A olur; [CD/ses] yalnız başlık sonunda/+ ile/sesli kitap. (Sürüm 22.8 · Ana 14 · BKM ve Pandora kartında yazar metni yedeği ([başka yazar] iPad'de de çalışsın), "kanıtı zayıf" listesinde [ad eksik] ilanlar gösterilmez. (22.7: BKM yazar alanı okunur, girilen yazarla uyuşmuyorsa [başka yazar: …] (3 puan, elenmez), ilk 5'te yazar kanıtı yoksa UYARI, "kanıtı zayıf" için en ucuz 3 ilan + kart metni. (22.6: BKM kart kuralı (güncel fiyat), [CD/ses] işareti (2 puan), ham fiyat bağlamı 60 karakter, kompakt raporda "KİTAP YOK" nedeni. (22.5: 22.4'ün yanlış elemeleri düzeltildi (sadece kapak durum notu, üzerinde, sayı N yayın numarası, satıcı notu), inceleme/kılavuz/analiz süzgeci, fiyat denetimi yalnız yazarlı aramada ve A dereceli referansla, yazar kanıtında yazım toleransı, çevirmen/yayınevi/tarih/cilt biçimleri, [başka dil] işareti, ham fiyat tanısı. (22.4: uyum derecesi; 22.3: liste modu; 22.2: yazar ayrı alan.))))))))))))))))))))
 
 const GOMULU_KURALLAR = {
-  "surum": "22.82",
+  "surum": "22.85",
   "tarih": "2026-11-27",
   "aciklama": "Kitap Fiyat site kuralları. tur: yeni|sahaf|ikinciel|karsilastirma · acik: asıl uygulamada aranır mı · durum: calisan|duzeltiliyor|aday · url içinde {q} normal, {q5} eski Türkçe kodlama (ISO-8859-9), {qa} Türkçe harfsiz · sayfaGez: sonuç birden çok sayfaysa en çok bu sayfaya kadar okunur · sure: site süre sınırı (sn) · detay: özel ürün sayfası okuyucusu · aday siteler sınamada her zaman denenir ve teşhis dökümü yazar; acik:false olanlar asıl uygulamada aranmaz · kart: siteye özel kart kuralı (CSS seçicileri: kap, ad, fiyat, link, kondisyon, satici); kap bulunamazsa genel okuyucu · teshis: true ise kart yapısı, HTML parçası ve ham kart her sınamada yazılır (teshisSecici: ham kart seçicisi) · stokSayfasi: false ise ilan sayfası açılmaz, yayındaki ilan var sayılır (kişiden satış siteleri) · kart.sehir: satıcının şehri · kondisyonKartta: false ise arama kartında kondisyon yazmadığı bilinir, rapor uyarısı yazılmaz · stokVar: (21.7) ürün sayfasında bu düzenli ifade geçerse ürün stokta sayılır (siteye özel; ör. Sahafta takip düğmesi \"Gelince Haber Ver\" her sayfada yazar)",
   "ayarlar": {
@@ -267,6 +268,8 @@ const GOMULU_KURALLAR = {
       "ucuzUcKalip": "https://www.hepsiburada.com/kitaplar-c-2147483645?q={q}&siralama=artanfiyat",
       "ucuzUcSayfa": 2,
       "ucuzUcEnAzIlgili": 5,
+      "sayfaSure": 50,
+      "notSure85": "22.85 (Ana 89, Fatih 19.12 02:36 «en iyisi neyse»): sayfa gezme bütçesi 40→50 sn (ucuz uç kredisiyle tavan 55 sn). Neden [KANITLI iPad 22.78–22.82]: toplam süre 62–83 sn (sınır 90), sayfa başına ≈6–7 sn, Nutuk 7/8 sayfada kesiliyordu; toplamla sınır arasında ≈20 sn pay vardı.",
       "notUcuzUc63": "22.63 (Ana 69, Fatih: tam okuma, 'çözmen şart'): ucuz uç TEŞHİSTEN ÇIKTI, Trendyol gibi ana listeye eklenir; sıralı sayfa Kitap kategorisi adresinden (ucuzUcKalip). Kanıt [KANITLI Mac yerleşik tarayıcı 4.12.2026]: /ara?…&siralama=artanfiyat iki ayrı artan blok (Kürk 49→841 TL sonra 58,75/65,25; Hayvan Çiftliği 1. blok 4 sayfa, en ucuz 55,25 2. blokta); kategori adresi tek artan liste (Kürk 49 · 58,75 · 65,25 · 65,34 · 69; Hayvan 55,25 ile başlıyor, 5 sayfada geri dönüş 0), toplam aynı 1252; motorun kendi okuyucusu çizilen kategori sayfasında 36 kart, aynı sıra. iPad'de görülmedi.",
       "notUcuzUc": "ESKİ (22.60–22.62; 22.63 için notUcuzUc63'e bak): siralaTikla ve siralamaTesh KAPATILDI (22.57–22.59 teşhisi bitti; tıklama iPad 22.59'da adresi değiştirmedi). Yerine ucuzdan sıralı sayfa adresle açılır, YALNIZ TEŞHİS (ana listeye eklenmez). Kanıt: Mac yerleşik tarayıcı 3.12.2026 'hayvan çiftliği george orwell' &siralama=artanfiyat çizilen sayfada 36 kart artan, 72,85 TL'den; yalnız adla ilk kartlar oyuncak. iPad 22.59'daki 50,00/58,75 TL ilanların sıralı sayfada neden olmadığı BİLİNMİYOR.",
       "urunYazarKod": "\"name\"\\s*:\\s*\"Yazar\"\\s*,\\s*\"property\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.){2,60})\"",
@@ -1074,7 +1077,7 @@ const GOMULU_KURALLAR = {
 // Not: Aşağıdaki gövde sürüm 20'den taşındı; girinti bilerek değiştirilmedi (satırlar sürüm 20 ile karşılaştırılabilsin).
 // =====================================================================
 function MotorKur(T, KURAL) {
-const MOTOR_SURUMU = "22.82";
+const MOTOR_SURUMU = "22.85";
 const AYAR = KURAL.ayarlar || {};
 const SITE_SURE_SINIRI = AYAR.siteSureSiniri || 90; // saniye; her site için en çok süre (kural kendi "sure" değerini taşıyabilir)
 const YAVAS_ESIK = AYAR.yavasEsik || 45; // saniye; süre bitmese de bunu aşan site "yavaş" diye işaretlenir
@@ -1152,9 +1155,10 @@ function aramaSayfasiniOku(sorgu, tur, kartKural, ek) {
     // Sürüm 17: fiyata yapışık indirim oranını ayırır: "%201.599,92 TL" -> "% 1.599,92 TL", "%3645.00 TL" -> "% 45.00 TL"
     // 22.82 (Ana 88): sonda duran yüzde («-14%», «-11%» Trendyol) fiyatın ilk hanesini yemesin: yüzde işaretinden önce RAKAM varsa bu «sonek yüzde»dir, yapışık oran değildir.
     // [KANITLI iPad 22.80/22.81 + ekran kaydı 18.12 10:57]: «-14%628,32 TL» → 8,32 TL, «-11%640 TL» → 40 TL okunuyordu (kartlarda 628,32 TL ve 640 TL).
-    var yapisik = /(?<!\d)%\s?\d{1,2}(?=[1-9]\d{0,2}(?:[.,]\d{1,3})*\s*(?:TL|₺))/g;
+    // 22.84 (denetçi, 22.80–22.83): «sonek yüzde» yalnız eksi işaretli «-NN%» biçiminde tanınır; kitap adı/yıl/cilt rakamına yapışan «%20» (Fahrenheit 451%20250,00 TL) yapışık oran sayılır.
+    var yapisik = /(?<![-−–]\d{1,2})%\s?\d{1,2}(?=[1-9]\d{0,2}(?:[.,]\d{1,3})*\s*(?:TL|₺))/g;
     // Sürüm 20: boşlukla ayrılmış indirim oranı: "% 20 250,00 TL" -> "% 250,00 TL" (aksi halde "20 250,00 TL" tek fiyat sanılırdı)
-    var bosluklu = /(?<!\d)%\s*\d{1,2}\s+(?=\d{1,3}(?:[.\s]\d{3})*(?:[,.]\d{1,2})?\s*(?:TL|₺))/g;
+    var bosluklu = /(?<![-−–]\d{1,2})%\s*\d{1,2}\s+(?=\d{1,3}(?:[.\s]\d{3})*(?:[,.]\d{1,2})?\s*(?:TL|₺))/g;
     // Sürüm 18: ayrıca görünmez/benzer karakterleri sadeleştirir (birleşik harfler, Kiril "х" ve "×" gibi x benzerleri).
     // 22.40 (Ana 51): "%2426,30 TL" iki türlü okunabilir: %24 + 26,30 ya da %2 + 426,30. Eskiden hep ilki seçiliyordu.
     // Hepsiburada kartı "435 TL %2 426,30 TL" yazıyor; yazı birleşince "435 TL%2426,30 TL" oluyor ve 426,30 TL'lik ilan 26,30 TL okunuyordu
@@ -1163,7 +1167,7 @@ function aramaSayfasiniOku(sorgu, tur, kartKural, ek) {
     // Yalnız iki haneli oranda ve yalnız kısa bölme hesaba UYMAZ, uzun bölme UYARSA değişir; eski fiyat yoksa eski davranış.
     function tlSayi(x) { x = String(x).replace(/\s/g, ''); if (x.indexOf(',') >= 0) return parseFloat(x.replace(/\./g, '').replace(',', '.')); if (/\.\d{1,2}$/.test(x)) return parseFloat(x); return parseFloat(x.replace(/\./g, '')); }
     function yuzdeAyir(x) {
-      x = x.replace(/(\d)%\s*(?=\d)/g, '$1% '); // 22.82: sonek yüzdeden sonra boşluk (fiyat bütün kalır)
+      x = x.replace(/([-−–]\d{1,2})%\s*(?=\d)/g, '$1% '); // 22.82/22.84: sonek yüzdeden sonra boşluk (fiyat bütün kalır)
       return x.replace(yapisik, function (m, ofs, tum) {
         var oran = m.replace(/[^\d]/g, '');
         if (oran.length === 2) {
@@ -3607,6 +3611,13 @@ function yuklenmemisMi(s, dahaSayfa) {
   return !((s.items || []).length) && !s.fiyatsizKart && !s.sonucYok && !s.blocked && !s.siteHata && (t.rs === "loading" || (t.uz >= 0 && t.uz <= 300 && (dahaSayfa || bosAdres)));
 }
 
+// 22.83 (Ana 88, Dost): sayfa "tamamlandı" ama hiç metin/kart yok ve site "sonuç yok", engel ya da hata da yazmıyor = sunucu boş cevap verdi.
+// [KANITLI iPad 22.82 Dost «yalnız ad»: 20 sn boyunca "complete, metin 0"; Mac'te aynı sitenin ilk bayt süresi 9-12 sn]. Bu durumda kitabın sitede olmadığı kanıtlanmaz.
+function bosCevapMi(s) {
+  s = s || {}; const t = s.tani || {};
+  return !!s.tani && !((s.items || []).length) && !s.fiyatsizKart && !s.sonucYok && !s.blocked && !s.siteHata && t.rs === "complete" && t.uz >= 0 && t.uz <= 50 && !(t.kap > 0) && !s.yanitsiz; // 22.84: kart kabı sayfada varsa (Kural 22) boş cevap sayılmaz
+}
+
 function ilgiliSayisi(sonuc, sorgu) {
   if (sonuc && sonuc.benzerSonuc) return 0;
   return ((sonuc && sonuc.items) || []).filter(u => u.kanit !== false && !u.supheli && ilgili(u.title + " " + (u.extra || ""), sorgu)).length;
@@ -4087,7 +4098,7 @@ function yeniSonuc(k) {
     fiyatsizGizlenen: [], fiyatsizVar: [], fiyatsizBelirsiz: [],
     stokKontrol: [], ozet: null, yapi: null, dom: "", ham: "", hata: "", akakce: null, sure: 0, gezi: [], sayfaHam: "", detayRapor: [], adresDeneme: [], siralaTikla: [], siralamaMenusu: "", sayfalama: "",
     yavas: false, iptal: false, sinir: 0, aramaTuru: "", aramaDenenen: [], acilis: [],
-    siteHata: "", hataDeneme: [], hataDenendi: false, siteHataSurdu: false, // 22.39 (Kural 13)
+    siteHata: "", hataDeneme: [], hataDenendi: false, bosDenendi: false, siteHataSurdu: false, // 22.39 (Kural 13)
     basZaman: 0, kapsamNeden: "", kapsamSayfa: 1, kapsamSonSayfa: 0, kapsamIstek: 0 }; // 22.33: kapsam satırı
 }
 
@@ -4196,10 +4207,12 @@ async function siteyiSina(k, sorgu, r) {
         // 22.39 (Ana 50, Öğrenilen Kural 13): sayfa sitenin HATA metnini yazıyorsa (Sahafta: "Arama servisi geçici olarak kullanılamıyor ·
         // Birkaç saniye sonra tekrar deneyin") AYNI adres yeni sekmede BİR KEZ yeniden denenir (site başına tek yeniden deneme; ısrar yok).
         // Hata sürerse bu sitede başka arama ve ana sayfa yolu denenmez (servis kapalıyken boşa süre); sonuç "SİTE HATA VERDİ".
-        if (b.son && b.son.siteHata && !ilgiliSayisi(b.son, sorgu) && !r.hataDenendi) {
-          r.hataDenendi = true;
+        const bosAdayi = !!(b.son && !b.son.siteHata && bosCevapMi(b.son)); // 22.84: boş cevabın kendi yeniden deneme hakkı var (site hatası hakkını tüketmez)
+        const kalanSn = (((k.sure || SITE_SURE_SINIRI) * 1000) - (Date.now() - r.basZaman)) / 1000;
+        if (b.son && (b.son.siteHata || bosAdayi) && !ilgiliSayisi(b.son, sorgu) && (bosAdayi ? (!r.bosDenendi && kalanSn >= 45) : !r.hataDenendi)) {
+          if (bosAdayi) r.bosDenendi = true; else r.hataDenendi = true;
           const t0 = Date.now();
-          r.hataDeneme.push("1. deneme (" + ar.tur + "): \"" + String(b.son.siteHata).slice(0, 90) + "\"");
+          r.hataDeneme.push("1. deneme (" + ar.tur + "): " + (b.son.siteHata ? "\"" + String(b.son.siteHata).slice(0, 90) + "\"" : "sayfa tamamlandı ama boş (metin 0; 22.83 yeniden deneme)"));
           await bekle(AYAR.hataTekrarMs || 3000);
           if (r.iptal) return;
           const wvT = yeniSekme(r);
@@ -4207,9 +4220,9 @@ async function siteyiSina(k, sorgu, r) {
           const bT = (yhT && AG_COVRIMDISI.test(String(yhT))) ? { son: {}, hata: yhT } : await sonucBekle(wvT, sorgu, 15000, k.tur, r, k.kart);
           if (r.iptal) return;
           const sn = Math.round((Date.now() - t0) / 1000);
-          if (bT.son && bT.son.siteHata && !ilgiliSayisi(bT.son, sorgu)) {
-            r.siteHataSurdu = true;
-            r.hataDeneme.push("2. deneme (" + sn + " sn sonra): hata sürüyor");
+          if (bT.son && (bT.son.siteHata || bosCevapMi(bT.son)) && !ilgiliSayisi(bT.son, sorgu)) {
+            if (bT.son.siteHata) r.siteHataSurdu = true;
+            r.hataDeneme.push("2. deneme (" + sn + " sn sonra): " + (bT.son.siteHata ? "hata sürüyor" : "sayfa yine boş"));
           } else {
             r.hataDeneme.push("2. deneme (" + sn + " sn sonra): hata kalktı · " + ((bT.son && bT.son.items) || []).length + " ürün" + (bT.son && bT.son.sonucYok ? " · sayfa sonuç yok diyor" : "") + (yhT ? " · hata: " + String(yhT).slice(0, 60) : ""));
             b = bT; wv = wvT;
@@ -5101,6 +5114,15 @@ const KISALTMA_ACIK_SOZ = /kısaltıl|kisaltil|kısaltarak|özetlen|ozetlen|öze
 // ölçü kadar sayfalıysa (≥ R × 0,75) ölçü kısa baskılardan çıkmış demektir (Sefiller: 400 ve 496 sayfalık «kısaltılmış»).
 const KISALTMA_OLCU_UYARISI = "Dikkat: Bu listede tam kitap gibi görünen bazı ilanlar kısaltılmış baskı olabilir. Almadan önce sayfa sayısına bakın.";
 let KISALTMA_SOZ_SAYFA_ONCELIK = true; // 22.74 öneri 3 (kisaltmaUygula) — KARAR: Fatih "Onaylıyorum" (12.12.2026 00:31), Claude'un önerisi onaylandı
+// 22.85 (Ana 89, KARAR Fatih 19.12 02:36 «A»): çok ciltli eserde (en az iki ayrı cilt numarası görünüyor ya da arama cilt/takım aramasıdır) tek cilt ilanlarının sayfa sayısı
+// «öteki baskılar» ölçüsü olamaz (Sefiller R≈318, tam metin ≈1500 sayfa / 5 cilt [KANITLI iPad 22.74]). Bu durumda R kurulmaz; yalnız açıklamadaki söz sayılır, rapor nedenini yazar.
+function cokCiltliEser(sonuclar) {
+  const sorgu = (sonuclar && (sonuclar.sorgu || EK_SORGU)) || "";
+  try { const sc = sorguCilt(sorgu); if (ARANAN_TAKIM || sc.cilt || sc.takim) return true; } catch (e) { }
+  const no = new Set();
+  (sonuclar || []).forEach(r => { if (r && Array.isArray(r.ilgililer)) gorunenler(r).forEach(x => { if (x.cilt && !x.adEksik && x.derece !== "C") no.add(x.cilt); }); });
+  return no.size >= 2;
+}
 function kisaltmaListe(sonuclar) {
   const l = [];
   (sonuclar || []).forEach(r => { if (r && r.k && Array.isArray(r.ilgililer)) r.ilgililer.forEach(x => { if (x && !x.cilt && x.fiyat > 0) l.push({ r, x }); }); });
@@ -5145,6 +5167,11 @@ async function kisaltmaDenetle(sonuclar) {
   KISALTMA_KAPALI = UYARLAMA_KALIBI.test(" " + kelimeler(sonuclar.sorgu || EK_SORGU || "").join(" ") + " ");
   if (KISALTMA_KAPALI) { oz.kapali = true; return; }
   const bas = Date.now(), liste = kisaltmaListe(sonuclar);
+  if (cokCiltliEser(sonuclar)) { // 22.85: ölçü kurulmaz, ek ürün sayfası da açılmaz; yalnız açıklama sözü
+    oz.cokCilt = true; oz.okunan = liste.filter(t => t.x.sayfaSayisi).length;
+    liste.forEach(t => { kisaltmaUygula(t.x); });
+    oz.sn = Math.round((Date.now() - bas) / 1000); return;
+  }
   let o = kisaltmaOlcu(liste);
   const yargi = liste.some(t => t.x.sayfaSayisi && !t.x.stokYok);
   // 22.76 (Ana 84, iPad 22.75 «Nutuk»): ilk turda ölçü kurulamazsa (2 değer) bir tur daha 6 ek sayfa açılır; liste modunda R≈588 bilinirken normal aramada BİLİNMİYOR çıkıyor ve 244 sayfalık ilan işaretsiz kalıyordu.
@@ -5203,6 +5230,7 @@ function kisaltmaSatiri(sonuclar) {
   if (oz.kapali) return "KISALTMA DENETİMİ (ürün sayfası): uygulanmadı (aranan adda çocuk/kısaltma sözü var)";
   const l = kisaltmaListe(sonuclar), olcuKisa = !!oz.R && l.some(t => KISALTMA_ACIK_SOZ.test(t.x.kisaltmaSozu || "") && t.x.sayfaSayisi >= oz.R * KISALTMA_UYUM), is = l.filter(t => t.x.kisaltmaIz), kalkan = l.filter(t => t.x.kisaltmaKalkti), sozYok = l.filter(t => t.x.kisaltmaSozYok);
   const ornek = (a, f) => a.sort((p, q) => p.x.fiyat - q.x.fiyat).slice(0, 3).map(t => tl(t.x.fiyat) + " " + t.r.k.ad + " \"" + kes(t.x.baslik, 40) + "\" (" + f(t.x) + ")").join(" | ");
+  if (oz.cokCilt) return "KISALTMA DENETİMİ (ürün sayfası): ÖLÇÜ GÜVENİLMEZ — çok ciltli eser (en az iki ayrı cilt numarası ya da cilt/takım araması); tek cilt ilanlarının sayfa sayısı öteki baskılarla karşılaştırılmadı, yalnız açıklamadaki söz sayıldı · sayfa sayısı okunan ilan " + oz.okunan + " · kısaltılmış olabilir (açıklama sözü): " + kisaltmaListe(sonuclar).filter(t => t.x.kisaltmaIz).length;
   return "KISALTMA DENETİMİ (ürün sayfası): " + (oz.R ? "öteki baskılar ≈" + oz.R + " sayfa (" + oz.n + " baskı, " + oz.site + " site" + (oz.katalog === false ? ", pazar yeri verisi dahil" : "") + ")" : "öteki baskıların sayfa sayısı BİLİNMİYOR (" + oz.n + " değer; en az 3 değer ve 2 site gerekir) → yalnız açıklama sözü sayıldı") +
     " · sayfa sayısı okunan ilan " + oz.okunan + (oz.ek ? " · ölçü için açılan ek sayfa " + oz.ek + " (sayfa sayısı okunan " + oz.ekOkunan + ")" : "") + " · " + oz.sn + " sn" +
     " · kısaltılmış olabilir: " + is.length + (is.length ? " (" + ornek(is, x => x.kisaltmaIz) + ")" : "") + " · çocuk/gençlik izi kalkan: " + kalkan.length + (kalkan.length ? " (" + ornek(kalkan, x => x.kisaltmaKalkti) + ")" : "") +
@@ -5940,7 +5968,7 @@ function kapsamSatiri(r) {
     (r.hazirAtlandi ? " · sayfa hazır olmadığı için ikinci arama denenmedi" : "") +
     (oneri ? " · sayfadaki " + oneri + " kart sonuç sayılmadı (" + (r.sonucSayisi === 0 ? "site 0 sonuç yazıyor" : "site sonuç yok yazıyor") + ")" : "") +
     (r.yedekYol ? " · YEDEK YOL: " + r.yedekYol : "") +
-    (r.siteHata ? " · SİTE HATA VERDİ" + ((r.hataDeneme || []).length ? " (" + r.hataDeneme.join("; ") + ")" : "") + " · BİLİNMİYOR" : "") + // 22.39
+    (!r.siteHata && (r.hataDeneme || []).length ? " · YENİDEN DENEME (22.83): " + r.hataDeneme.join("; ") : "") + (r.siteHata ? " · SİTE HATA VERDİ" + ((r.hataDeneme || []).length ? " (" + r.hataDeneme.join("; ") + ")" : "") + " · BİLİNMİYOR" : "") + // 22.39
     ((r.gecSayfa || []).length ? " · yüklenmesi geciken sayfa: " + r.gecSayfa.join("; ") : "") + ((r.gecYanit || []).length ? " · geç yanıt geldi (sonuç değişmedi): " + r.gecYanit.join("; ") : "") + // 22.73 (iş 24, 22)
     (ayBilinmez ? (r.adresYazim.hata ? " · adresi yazım hatalı kart doğrulaması HATA verdi · BİLİNMİYOR" : " · adresi yazım hatalı " + (r.adresYazim.aday - r.adresYazim.dogrulanan - (r.adresYazim.hayir || 0)) + " kart doğrulanamadı/açılmadı (bu kitap olabilir)") : "") + // 22.67
     (r.yavas ? " · SÜRE SINIRINDA KESİLDİ" : "") + (r.k && r.k.hazirDegilSec ? " · arama şablonu: " + (r.hazirSablon ? "DERLENMEMİŞ (betik çalışmadı)" : r.sablonBakildi ? "derlenmiş" : "BAKILAMADI") + " (22.74 teşhis)" : "") + (r.hazirDegil && !okunan ? (r.hazirSablon ? " · SAYFA HAZIR OLMADI (sitenin arama betiği çalışmadı: sonuç şablonu derlenmemiş; 22.74) · BİLİNMİYOR" : " · SAYFA HAZIR OLMADI (yükleme bitmedi) · BİLİNMİYOR") : "") + (tam && !r.yavas && !(e && (e.okunamayan || e.butce)) ? " · TAM" : (r.k.kapsamBilinmez ? " · BİLİNMİYOR" : ((okunan || r.yedekYol) ? " · EKSİK OLABİLİR" : "")));
@@ -6416,7 +6444,7 @@ async function siteleriSina(sorgu, secenek) {
 }
 
 return { SURUM, oturumSupheli, siteleriSina, kompaktRapor, raporMetni, raporSayfasi, renk, RENK_ADI, sayacYap, altDurum, baglantiOzeti, yapiSuphesi,
-  _sinama: { takimMinCilt, takimFiyatSuphe, ciltGruplariSatir, adresYazimAdayi, adresYazimOku, adresYazimDogrula, adresYazimSatir, harfFarki1, eserSaticilari, kanitsizTani, kanitsizTaniSatir, tekrarAyikla, tekrarNotu, aramaSayfasiMi, sureDokumSatir, yukleOlcSatir, sayfaYukleOlc, siralamaTeshSatir, siralaTiklaSatirlari, siralaTiklaSon, siralamaTiklaDene, siralamaAc, siralamaGorunen, siralamaMetinleri, siralamaFark, sayfaKartSatirlari, yolOz, siralamaSec, ayniFiyatYolSatir, siralamaSecenekleri, siralamaMenusu, ucuz5Satir, urunSayfaTani, urunSayfaTaniYap, urunTaniSatir, urunYazariDogrula, urunYazariOku, sapmaDenetimi, normalAnahtar, acilisSatiri, satisDisi, kisaSatir, kapsamSatiri, anaYolGerekli, yazarsizDegerlendir, yazarOyla, yazarEkAdayi, yazarOyuEkHesapla,  yazarAdayiKartta, yazarMetniBul, baskaYazarKarari, sesUrunuMu, sonucuIsle, uyumBul, ilgisizNeden, ilgisizAyrinti, fiyatDenetle, stokTamamla, gorunenler, urunSayfasiniOku, dogrulanamadiNotu, dereceNedeni, cezaNedeni, numarasizSorgu, zayifUcuzSatir, onekSinifla, takimMi, yazarAdresSozu, teklifListesiOku, yazarSayfasiOku, aramaSayfasiniOku, yazarAyarla: y => { AKTIF_YAZAR = String(y || "").trim(); }, ciltBul, sorguCilt, baglacliYazar, takimAyarla: (v, n) => { ARANAN_TAKIM = !!v; ARANAN_TAKIM_SON = n || 0; }, ciltGruplariSatir, tamBaglanti, ucuzDogrula, setKarisikMi, uyarlamaUcuzlar, cezaNedeni, yuklenmemisMi, kisaltmaOku, kisaltmaDenetle, kisaltmaUygula, kisaltmaOlcu, kisaltmaSatiri, stokUstSinirSatiri, sayfalarMetni, sekmeleriBosalt, urunBilgisiAl, stokOku, kompaktRapor, ozOncelikAyarla: v => { KISALTMA_SOZ_SAYFA_ONCELIK = !!v; } } };
+  _sinama: { bosCevapMi, takimMinCilt, takimFiyatSuphe, ciltGruplariSatir, adresYazimAdayi, adresYazimOku, adresYazimDogrula, adresYazimSatir, harfFarki1, eserSaticilari, kanitsizTani, kanitsizTaniSatir, tekrarAyikla, tekrarNotu, aramaSayfasiMi, sureDokumSatir, yukleOlcSatir, sayfaYukleOlc, siralamaTeshSatir, siralaTiklaSatirlari, siralaTiklaSon, siralamaTiklaDene, siralamaAc, siralamaGorunen, siralamaMetinleri, siralamaFark, sayfaKartSatirlari, yolOz, siralamaSec, ayniFiyatYolSatir, siralamaSecenekleri, siralamaMenusu, ucuz5Satir, urunSayfaTani, urunSayfaTaniYap, urunTaniSatir, urunYazariDogrula, urunYazariOku, sapmaDenetimi, normalAnahtar, acilisSatiri, satisDisi, kisaSatir, kapsamSatiri, anaYolGerekli, yazarsizDegerlendir, yazarOyla, yazarEkAdayi, yazarOyuEkHesapla,  yazarAdayiKartta, yazarMetniBul, baskaYazarKarari, sesUrunuMu, sonucuIsle, uyumBul, ilgisizNeden, ilgisizAyrinti, fiyatDenetle, stokTamamla, gorunenler, urunSayfasiniOku, dogrulanamadiNotu, dereceNedeni, cezaNedeni, numarasizSorgu, zayifUcuzSatir, onekSinifla, takimMi, yazarAdresSozu, teklifListesiOku, yazarSayfasiOku, aramaSayfasiniOku, yazarAyarla: y => { AKTIF_YAZAR = String(y || "").trim(); }, ciltBul, sorguCilt, baglacliYazar, takimAyarla: (v, n) => { ARANAN_TAKIM = !!v; ARANAN_TAKIM_SON = n || 0; }, ciltGruplariSatir, tamBaglanti, ucuzDogrula, setKarisikMi, uyarlamaUcuzlar, cezaNedeni, yuklenmemisMi, kisaltmaOku, kisaltmaDenetle, kisaltmaUygula, kisaltmaOlcu, kisaltmaSatiri, stokUstSinirSatiri, sayfalarMetni, sekmeleriBosalt, urunBilgisiAl, stokOku, kompaktRapor, ozOncelikAyarla: v => { KISALTMA_SOZ_SAYFA_ONCELIK = !!v; } } };
 }
 if (typeof module !== "undefined" && module) module.exports = MotorKur;
 
