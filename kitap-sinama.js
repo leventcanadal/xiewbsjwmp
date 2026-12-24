@@ -1,5 +1,6 @@
-// Kitap Fiyat — Site sınaması / Sistem kontrolü (Scriptable) · sürüm 23.1
+// Kitap Fiyat — Site sınaması / Sistem kontrolü (Scriptable) · sürüm 23.2
 // BU DOSYA OTOMATİK BİRLEŞTİRİLDİ: kaynak/kurallar.json + kaynak/motor.js + kaynak/scriptable-kabuk.js
+// Sürüm 23.2 · Ana 106 · D&R okuması, ISBN ile işaret taşıma · iPad'de GÖRÜLMEDİ · Android'de denenmedi · İLAN LİSTESİ DEĞİŞİR (D&R). (1) D&R'ın listesi sitenin «En Düşük Fiyat» sırasıyla, metin olarak okunur; sayfalar kayınca ilan kaçmaz, ürün sayısı farklı yazan sayfa bir kez yeniden istenir. Olmazsa eski yol. (2) D&R'ın ilk sayfasında aranan kitap yoksa 1 sayfa daha bakılır, sonra durulur. (3) Kısaltma işareti, başlıkta yayınevi yazmasa da ISBN'i aynı olan ilana taşınır; aynı baskının tam olduğu sonradan görülürse geri alınır. (4) Kitantik'te «Kargo Alıcı Öder · Fiyat» satırındaki satış fiyatı artık kargo tutarı sanılmaz. (5) «Öğrenciler için hazırlanan» sözünden sonra rehber, müfredat, program ya da sınav geliyorsa işaret konmaz.
 // Sürüm 23.1 · Ana 104 · sürüm kapanışı (22.97–23.0) denetçi düzeltmeleri · iPad'de GÖRÜLMEDİ · Android'de denenmedi. (1) Akakçe'de satıcı «Kısaltılmamış» yazınca ilan artık kısaltılmış sayılmaz. (2) Akakçe'de başka baskı satan satıcıdan gelen işaret öteki sitelere taşınmaz. (3) «Öğrenciler için» sözü yalnız baskının öğrenciler için hazırlandığını doğrudan söyleyen cümlede sayılır; övgü, okuma listesi, fakülte cümleleri sayılmaz. (4) Halk Kitabevi'nde dolu ilk sayfanın sayfalaması okunamazsa TAM değil BİLİNMİYOR yazılır. (5) Karttaki «Yazar:» etiketi ve «Yaşam Yayınları», «Yaşar» sanılmaz.
 // Sürüm 23.0 · Ana 102 · 22.99 iPad turunda görülen üç eksik · iPad'de GÖRÜLMEDİ · Android'de denenmedi. (1) Aranan adda kesme işaretli ek («Carina'nın Günlüğü») artık ayrı sözcük sayılmaz; «Tanrı'nın Günlüğü» gibi başka kitaplar listeye girmez. (2) Açıklamasında öğrenciler için düzenlendiği yazan baskı «kısaltılmış olabilir» sayılır. (3) Yazar adında tek harf hatası («Hugou») dereceyi ve kısaltma işaretini bozmaz; rapor yazımın yanlış olabileceğini söyler. Rapora işaretli ilanların tamamı yazılır. Başlatma düğmesinin adı «Tüm sitelerle başlat» oldu.
 // Sürüm 22.99 · Ana 102 · 22.98 iPad turunun sekiz düzeltmesi · iPad'de GÖRÜLMEDİ · Android'de denenmedi. (1) D&R'ın dar ekranda kapalı kalan açıklama sekmesindeki sayfa sayısı ve kısaltma sözü okunur. (2) ISBN'i aynı olan baskıya kısaltma işareti fiyat farkına bakılmadan taşınır. (3) Sahaf sitelerinde «şahıs cildi» başka kitap sayılmaz, ilanda not olarak yazar. (4) Hepsiburada'da dolu sayfadan sonra boş gelen sayfa bir kez yeniden istenir; yine boşsa BİLİNMİYOR yazılır. (5) Kitapseç «0 sonuç» dediğinde artık ana sayfaya yönlenen ikinci adres açılmaz; yanlış oturum uyarısı kalkar. (6) İlanlarının hepsi okunmuş ve en ucuzunun stoğu görülmüş site 1–2 ilanla da ÇALIŞTI yazılır; Kitantik'in «tam uyan sonuç bulamadık» yazısı SONUÇ YOK sayılır; liste raporunda ilansız KISMEN'in nedeni yazar. (7) Site daha çok sayfa gösterirken sonraki sayfanın bağlantısı bulunamazsa TAM yazılmaz. (8) Site «sonuç yok» diyorsa öneri sayfaları gezilmez.
@@ -68,7 +69,7 @@
 // Sürüm 22.26 · Ana 18 · iPad'in Türkçe çevrimdışı hata yazısı ('İnternet bağlantısı çevrimdışı gözüküyor.', kod numarasız) artık tanınır; 22.24 yalnız 'görünüyor' biçimini arıyordu. Asıl kanıt yoklama olduğu için 22.24 sonucu etkilenmemişti. (Sürüm 22.25 · Ana 18 · iPad 22.24 testinde Wi-Fi kapalıyken arama 1 dakikadan uzun sürdü, ekranda bir şey çıkmadı. Artık bağlantı sitelerden ÖNCE yoklanır; iki adres de iki kez (3 sn arayla) açılmazsa siteler hiç açılmaz, hepsi ÇALIŞMADI [BAĞLANTI] döner ve raporda 'ÇEVRİMDIŞI (22.25)' satırı çıkar (birkaç saniye). Aynı satırda tek bir site adresiyle teşhis: iPad'de sayfa açılışı internetsizken reddediyor mu, askıda mı kalıyor. iPad kabuğunda yoklama, adreslerden biri 'var' deyince öteki beklenmeden döner. Yalnız 'yok' (iki adres de hata) bu yola girer; internet varken davranış 22.24 ile aynı. (Sürüm 22.24 · Ana 18 · İnternet kesintisi site sorunundan ayrılır ve site düzeni değişikliği işaretlenir (yalnız rapor bilgisi). (1) Çalışmayan ya da süre sınırında kesilen sitede motor bağlantıyı yoklar (iki bağımsız adres: Google generate_204 ve Apple hotspot-detect); ikisi de açılmıyorsa ya da sayfa hatası 'cihaz çevrimdışı' diyorsa site [BAĞLANTI] alır ve raporun başına 'BAĞLANTI SORUNU' satırı yazılır; arama başında da bir yoklama yapılır. (2) Sayfa 'cihaz çevrimdışı' hatasıyla hiç açılmadıysa 15 sn bekleme atlanır (internetsiz arama ~100 sn yerine ~10 sn). (3) Sayfa açıldı, site sonuç olduğunu yazıyor ya da sayfada fiyat var ama hiç ilan ayrılamadıysa [YAPI?] işareti: site düzeni değişmiş olabilir (tek arama kanıt değildir). Renk/etiket, sayaç, derece, puan, sıralama, eleme aynı. (Sürüm 22.23 · Ana 17 · Letgo'nun asıl nedeni bulundu (iPad 22.22 teşhisi): yazarlı aramada motor önce 'ad + yazar' sayfasını tutuyordu; Letgo bu sayfada '6 ilan bulundu' deyip kart göstermedi, daha geniş 'yalnız ad' sayfası ise '0 ilan bulundu' dedi ama dikkate alınmadı. Artık tutulan sayfada hiç ürün yoksa ve 'yalnız ad' sayfası kendisi 'sonuç yok' diyorsa SONUÇ YOK yazılır (bütün siteler; okunan ürün varsa etiket değişmez; 0 ürün tek başına 'yok' sayılmaz). Derece, puan, sıralama, eleme aynı. (Sürüm 22.22 · Ana 17 · Letgo teşhisi ve olası düzeltme: Letgo'da ürün yoksa ve 'yok' yazısı da yoksa sayfa sonuna kaydırılır, 3 sn sonra yeniden okunur (boş sonuç iletisi ancak görünür olunca çiziliyor olabilir); yazı çıkarsa SONUÇ YOK. Liste raporunda Letgo ÇALIŞMADI ise 'TEŞHİS (22.22)' satırları: tarayıcı genişliği ve kimliği (UA), sayfa kodunda (HTML) 'yok' izleri, sayfanın görünen metninin tamamı. Neden: Fatih'in Safari ekranı (masaüstü görünüm) 'aramanızda 0 ilan bulundu' ve 'İlan bulunamadı' gösteriyor; motorun sayfası 'Uygulamada Aç' ile başlıyor (telefon görünümü olabilir) ve 2603 harflik metinde bu yazılar yok. Derece, puan, sıralama, eleme aynı. (Sürüm 22.21 · Ana 17 · Letgo'da ilan olmayan kitap ÇALIŞMADI yerine SONUÇ YOK çıkar: sayfa hiç ürün vermediyse ve sitenin kendi "sonuç bulunamadı" yazısı ilk 15.000 harfte değil de sayfanın devamında geçiyorsa (kurallar.json "yokTumMetin", yalnız Letgo). Ürün yoksa ve yazı da yoksa ÇALIŞMADI kalır (0 ürün tek başına "yok" sayılmaz). Liste raporunda ÇALIŞMADI satırına sayfanın tamamındaki 'yok' yazısı ve ipuçları da yazılır (teşhis). Derece, puan, sıralama ve eleme aynı. (Sürüm 22.20 · Ana 16 · Rapordaki 'ilan yok' satırında ÇALIŞMADI olan sitenin nedeni artık kısa yazılır (ENGEL, sayfada görünen ilk metin, hata, yol, ürün sayısı). Letgo Şeyh Bedreddin Destanı'nda iki iPad raporunda nedensiz ÇALIŞMADI çıkmıştı; bulutta Letgo bot korumasına (Access Denied) takıldığı için neden ancak iPad'de görülebilir. Yalnız rapor metni; derece, puan, sıralama ve eleme aynı. (Sürüm 22.19 · Ana 16 · (1) 'EK YAZAR ADAYLARI' satırında ana listede karşılığı olan adayın yazımı kullanılır ("Ian Mcewan" yerine "Ian McEwan"). (2) 'Yazar adayı başına en ucuz ilan' bölümü ilk 10 adayla sınırlıydı; 10'un dışında kalan ama EK listede en az 2 siteyle desteklenen aday da artık en ucuz ilan satırı alır (22.18 iPad raporunda Ian McEwan 12. sıradaydı ve 80 TL'lik ilanı görünmedi). Yalnız rapor metni değişti; derece, puan, sıralama ve eleme aynı. (Sürüm 22.18 · Ana 16 · Yazarsız aramada Hepsiburada/Kitapseç/Trendyol/n11/Akakçe başlığındaki "Başlık - Yazar" deseni (örnek: "Yapı Kredi Yayınları Kefaret - Ian McEwan", ayraçsız Kitapseç: "Kefaret Ian McEwan Yapı Kredi Yayınları") rapora "EK YAZAR ADAYLARI (yalnız bilgi)" satırı olarak yazılır. Bu oylar AYRI alanda tutulur; derece, puan, sıralama, eleme ve "YAZAR SEÇİMİ GEREK" kararı değişmedi. Sayı, dizi adı, yayınevi ve baskı sözcüğü taşıyan parçalar aday sayılmaz. (Sürüm 22.17 · Ana 15 · Yazarsız aramada 'yazar adayı başına en ucuz ilan' bölümü artık 1 oylu adayları da kapsar (Ian McEwan gibi); yazar sanılan seri adı 'Solomon Creed' adayın yanında '(seri adı olabilir)' etiketi alır (aday silinmez, gerçek yazar tahmin edilmez). Sıralama ve elemeler değişmedi. (Sürüm 22.16 · Ana 15 · '+N aday daha' notunun yanına kalan yazar adaylarının adları ve oyları yazılır (22.15 iPad raporunda McEwan görünen 10 adayın içinde değildi; gizli 4 adayın içinde olup olmadığı bilinemiyordu). Sıralama ve elemeler değişmedi. (Sürüm 22.15 · Ana 15 · Yazarsız aramada yazar adayı satırı 6 yerine en çok 10 aday gösterir; fazlası "+N aday daha" notuyla bildirilir (adaya göre en ucuz ilan satırlarında da aynı). Sıralama ve elemeler değişmedi. (Sürüm 22.14 · Ana 14 · Yazarsız aramada aynı adla birden çok yazar varsa her yazar adayının en ucuz ilanı ayrı satırda (en çok 6 aday); gizlenen [ad eksik] ilanların başlıkları denetim satırı olarak; Hepsiburada kartı raporda 200 karaktere kadar; 'haber sayfası' kitap dışı. Sıralama ve elemeler değişmedi (yazarlı akış 22.11 ile aynı). (Sürüm 22.13 · Ana 14 · iPad 22.12 raporundan: Nadir/Kitantik'te 'Film Kartı/Sinema Kartı' kitap dışı elenir; Hepsiburada'da 'üzeri/kupon/indirim/kazanç/puan' sayıları fiyat sayılmaz (450 TL üzeri eşiği fiyat sanılıyordu); kart metnindeki yarım HTML etiketi de temizlenir; aynı yazarın farklı yazımları (H. R. Lenormand, Ian Mc Ewan) tek adayda birleşir; BKM ve Amazon kartından da yazar adayı oylanır. Yazarlı akış 22.11 ile aynı (48 akış, fark 0). (Sürüm 22.12 · Ana 14 · Yazarsız aramada yazar adayları: Nadir/Kitantik/yazar alanından yazar okunur, ilan satırına [yazar: …] yazılır, başlığı aynen uyan ilanlardan oylanıp raporda "YAZAR ADAYLARI" (+ "YAZAR SEÇİMİ GEREK") satırı çıkar; yazar ASLA tahminle uygulanmaz. Aranan addan ÖNCE gelen ve hiçbir yazar adayı/yayınevi ile açıklanmayan sözcüğü olan ilan [C] olur (+2, elenmez). Site başına bir örnek kart yazılır. (Sürüm 22.11 · Ana 14 · Yazar girilmediğinde ilan satırlarına kart metni de yazılır (otomatik yazar bulma için hangi sitede yazar nasıl görünüyor incelemesi); başka davranış değişmedi. (Sürüm 22.10 · Ana 14 · Hepsiburada kartında en küçük sayı en büyüğün %15'inden azsa (indirim/kampanya tutarı fiyat sanılıyordu) ilan elenmez, [kart içi fiyat şüpheli] işareti + 5 puan; kart metnindeki <img> etiketi temizlenir. (Sürüm 22.9 · Ana 14 · Bağımsız denetim düzeltmesi: [başka yazar] işareti yalnız yüksek güvenle (≥2 kişi-adı sözcüğü, yayınevi/rozet/Kolektif atılır, girilen yazarın hiçbir sözcüğü bitişik yazımda ya da yazım farkıyla bile yoksa); baş harf, Mc/De, Edip/Edib sorunları giderildi; bitişik yazarlı BKM kartı A olur; [CD/ses] yalnız başlık sonunda/+ ile/sesli kitap. (Sürüm 22.8 · Ana 14 · BKM ve Pandora kartında yazar metni yedeği ([başka yazar] iPad'de de çalışsın), "kanıtı zayıf" listesinde [ad eksik] ilanlar gösterilmez. (22.7: BKM yazar alanı okunur, girilen yazarla uyuşmuyorsa [başka yazar: …] (3 puan, elenmez), ilk 5'te yazar kanıtı yoksa UYARI, "kanıtı zayıf" için en ucuz 3 ilan + kart metni. (22.6: BKM kart kuralı (güncel fiyat), [CD/ses] işareti (2 puan), ham fiyat bağlamı 60 karakter, kompakt raporda "KİTAP YOK" nedeni. (22.5: 22.4'ün yanlış elemeleri düzeltildi (sadece kapak durum notu, üzerinde, sayı N yayın numarası, satıcı notu), inceleme/kılavuz/analiz süzgeci, fiyat denetimi yalnız yazarlı aramada ve A dereceli referansla, yazar kanıtında yazım toleransı, çevirmen/yayınevi/tarih/cilt biçimleri, [başka dil] işareti, ham fiyat tanısı. (22.4: uyum derecesi; 22.3: liste modu; 22.2: yazar ayrı alan.))))))))))))))))))))
 
 const GOMULU_KURALLAR = {
-  "surum": "23.1",
+  "surum": "23.2",
   "tarih": "2026-12-24",
   "aciklama": "Kitap Fiyat site kuralları. tur: yeni|sahaf|ikinciel|karsilastirma · acik: asıl uygulamada aranır mı · durum: calisan|duzeltiliyor|aday · url içinde {q} normal, {q5} eski Türkçe kodlama (ISO-8859-9), {qa} Türkçe harfsiz · sayfaGez: sonuç birden çok sayfaysa en çok bu sayfaya kadar okunur · sure: site süre sınırı (sn) · detay: özel ürün sayfası okuyucusu · aday siteler sınamada her zaman denenir ve teşhis dökümü yazar; acik:false olanlar asıl uygulamada aranmaz · kart: siteye özel kart kuralı (CSS seçicileri: kap, ad, fiyat, link, kondisyon, satici); kap bulunamazsa genel okuyucu · teshis: true ise kart yapısı, HTML parçası ve ham kart her sınamada yazılır (teshisSecici: ham kart seçicisi) · stokSayfasi: false ise ilan sayfası açılmaz, yayındaki ilan var sayılır (kişiden satış siteleri) · kart.sehir: satıcının şehri · kondisyonKartta: false ise arama kartında kondisyon yazmadığı bilinir, rapor uyarısı yazılmaz · stokVar: (21.7) ürün sayfasında bu düzenli ifade geçerse ürün stokta sayılır (siteye özel; ör. Sahafta takip düğmesi \"Gelince Haber Ver\" her sayfada yazar)",
   "ayarlar": {
@@ -243,7 +244,20 @@ const GOMULU_KURALLAR = {
       "sayfaUst": 20,
       "not97": "22.97 (KARAR Fatih 23.12.2026 06:05: son sayfasına kadar okut): iki ilgisiz sayfa durdurmaz; sitenin gösterdiği son sayfadan sonrası istenmez (orada site ilgisiz ürün gösteriyor). Süre bütçesi 55 sn (tavan).",
       "urunGizliSec": ".js-product-detail",
-      "not99": "22.99 (Ana 102): dar ekranda açıklama sekmesi kapalı kalıyor, sayfa sayısı ve kısaltma sözü görünen metinde yok; ürünün kendi açıklama bölümü sayfa kodundan okunur. Kanıt [KANITLI Mac 24.12.2026]: Evrensel Nutuk 52,43 TL (152 sayfa) 1180 px'te okunuyor, 375 px'te okunmuyor; kapsayıcı 12 kayıtlı D&R ürün sayfasında tam 1 kez. iPad'de görülmedi."
+      "not99": "22.99 (Ana 102): dar ekranda açıklama sekmesi kapalı kalıyor, sayfa sayısı ve kısaltma sözü görünen metinde yok; ürünün kendi açıklama bölümü sayfa kodundan okunur. Kanıt [KANITLI Mac 24.12.2026]: Evrensel Nutuk 52,43 TL (152 sayfa) 1180 px'te okunuyor, 375 px'te okunmuyor; kapsayıcı 12 kayıtlı D&R ürün sayfasında tam 1 kez. iPad'de görülmedi.",
+      "toplu": {
+        "boy": 40,
+        "ust": 20,
+        "esz": 2,
+        "aralik": 500,
+        "parti": 30,
+        "sayiSart": true,
+        "toplam": "([\\d.]+)\\s(?:&#252;|ü)r(?:&#252;|ü)n listelenmektedir",
+        "ekSirali": "&SortOrder=0&SortType=2&Page={n}",
+        "yinele": 3
+      },
+      "ilgiliYokDur": 1,
+      "not106": "23.2 (Ana 106; KARAR Fatih 24.12.2026, kartta seçti, Claude'un önerisi): liste sitenin «En Düşük Fiyat» sırasıyla ve toplu okumayla (Trendyol, n11 gibi) okunur; olmazsa eski yol. Neden [KANITLI Mac 24.12]: «Önerilen» sırada sayfalar kayıyor (Nutuk ilgili 74 → 58), fiyat sırasında 74/74. 1. sayfada ilgili ilan yoksa 1 sayfa daha bakılır, sonra durulur. robots.txt arama ve sıralama sayfalarının otomatik taranmasını istemiyor; Fatih'e söylendi, biliyor. iPad'de GÖRÜLMEDİ."
     },
     {
       "id": "amazon",
@@ -1464,7 +1478,7 @@ const GOMULU_KURALLAR = {
 // Not: Aşağıdaki gövde sürüm 20'den taşındı; girinti bilerek değiştirilmedi (satırlar sürüm 20 ile karşılaştırılabilsin).
 // =====================================================================
 function MotorKur(T, KURAL) {
-const MOTOR_SURUMU = "23.1";
+const MOTOR_SURUMU = "23.2";
 const AYAR = KURAL.ayarlar || {};
 const SITE_SURE_SINIRI = AYAR.siteSureSiniri || 90; // saniye; her site için en çok süre (kural kendi "sure" değerini taşıyabilir)
 const YAVAS_ESIK = AYAR.yavasEsik || 45; // saniye; süre bitmese de bunu aşan site "yavaş" diye işaretlenir
@@ -2181,7 +2195,10 @@ function urunSayfasiniOku(varKalip, kartFiyat) {
         // "X TL ile Y TL" biçiminde "ile"den sonra gelen fiyat üyelik (Plus) fiyatıdır: doğrulama sayılmaz.
         var once = t.slice(Math.max(0, m.index - 30), m.index).split(/[.!?·|]|tl(?![a-zçğıöşü])|₺/).pop().replace(PLUS_DAVET, ' '), sonra = t.slice(m.index + m[0].length, m.index + m[0].length + 15);
         if (/(^|\s)ile\s*$/.test(once)) { if (esit) ozel++; continue; }
-        if (/\d\s?[x×]\s?$/.test(once) || ozelOnce.test(once) || /^\s?('?(den|dan|ten|tan)|ve üzeri|üzeri|üstü)/.test(sonra)) { ozel++; if (esit && !ozelIz) ozelIz = (once + m[0] + sonra).trim(); continue; }
+        // 23.2 (Ana 106): Kitantik satırı «Kargo | Alıcı Öder | Fiyat | % 10 | 630,00 TL | 700,00 TL»: «kargo» önceki satırın adıdır, tutar «Fiyat» satırındaki satış fiyatıdır (700 üstü çizili) [KANITLI Mac 24.12.2026, gerçek sayfa].
+        // Yalnız bu kalıp (… öder + fiyat + isteğe bağlı % rozeti) ayrılır; «kargo fiyatı», «kargo ücreti 140 TL», taksit ve üyelik satırları eskisi gibi doğrulama sayılmaz.
+        var fiyatSatiri = /(?:alıcı|satıcı) öder\s+fiyat\s*:?\s*(?:%\s?\d{1,2}\s*)?$/.test(once);
+        if (/\d\s?[x×]\s?$/.test(once) || (ozelOnce.test(once) && !fiyatSatiri) || /^\s?('?(den|dan|ten|tan)|ve üzeri|üzeri|üstü)/.test(sonra)) { ozel++; if (esit && !ozelIz) ozelIz = (once + m[0] + sonra).trim(); continue; }
         if (yakinda) ana.push(m.index); else uzak++;
       }
       var fd = ana.length ? 'aynı' : (uzak ? 'uzakta' : (ozel ? 'yalnız taksit/üyelik/kargo satırında' : (oneri ? 'öneri bölümünde' : 'görülmedi')));
@@ -2348,7 +2365,7 @@ function kisaltmaOku(gizliSec) {
         if (tr) { if (/(?:^|\s)(?:bu|olan|olup)\s|eser|kitap|kitab|klasik|roman|baskı|çeviri|kayna[kğ]|vazgeçilmez|liste|soru|test|etkinlik|sözlük/.test(tr[1])) continue; ara = ara.slice(tr[0].length); }
         if (!nasil.test(ara)) continue;
         if (!(/m[iı]ş$/.test(m2[0]) && /^t[iı]r/.test(son)) && !(/d[iı]$/.test(m2[0]) && !/^[a-zçğıöşü]/.test(son)) &&
-          (!/^\s(?:\S+\s){0,3}?(?:kitap|kitab|eser|baskı|edisyon|seri|dizi|roman|klasik|çalışma)/.test(son) || /temel eser|liste(?!len)|^\s(?:\S+\s){0,3}?(?:ek|dizin|not|önsöz|kronoloji|sözlük|soru|etkinlik|gezi)/.test(son))) continue;
+          (!/^\s(?:\S+\s){0,3}?(?:kitap|kitab|eser|baskı|edisyon|seri|dizi|roman|klasik|çalışma)/.test(son) || /temel eser|liste(?!len)|^\s(?:\S+\s){0,3}?(?:ek|dizin|not|önsöz|kronoloji|sözlük|soru|etkinlik|gezi|rehber|müfredat|program|sınav)/.test(son))) continue; // 23.2: «öğrenciler için hazırlanan sınav rehberinde önerilen kitap» baskıyı anlatmaz
         if (tamRe.test(y.slice(Math.max(0, m2.index - 150), m2.index + m2[0].length + 150))) continue;
         return 'öğrenciler için';
       }
@@ -2454,7 +2471,10 @@ function akakceSaticilar() {
       satirlar.push(t.slice(0, 160));
     }
     var m = ((document.body && document.body.innerText) || '').match(/(\d[\d.]*)\s*satıcı/i);
-    return { satir: satirlar, saticiYazisi: m ? m[0] : '', title: document.title || '', url: location.href, durumS: document.readyState, uz: ((document.body && document.body.innerText) || '').length, li: document.querySelectorAll('li').length };
+    // 23.2 (Ana 106): satıcı listesinin verisinde (yalnız "initialPgList" bölümü) resim adında geçen TEK ISBN; birden çoksa alınmaz. Kanıt [KANITLI Mac + bulut 24.12.2026]: YKY «Günümüz Türkçesiyle Nutuk» 9789750842955.
+    var isb = [], adalar = document.querySelectorAll('astro-island[props*="initialPgList"]');
+    for (var ai = 0; ai < adalar.length; ai++) { (String(adalar[ai].getAttribute('props') || '').match(/"imageUrl":\[0,"[^"]*"/g) || []).forEach(function (u) { (u.match(/97[89]\d{10}(?!\d)/g) || []).forEach(function (x) { if (isb.indexOf(x) < 0) isb.push(x); }); }); }
+    return { satir: satirlar, isbn: isb.length === 1 ? isb[0] : '', saticiYazisi: m ? m[0] : '', title: document.title || '', url: location.href, durumS: document.readyState, uz: ((document.body && document.body.innerText) || '').length, li: document.querySelectorAll('li').length };
   } catch (e) { return { satir: [], hata: String(e) }; }
 }
 
@@ -4118,6 +4138,10 @@ async function hafifYukle(wv, adres, h, r, ad, enCokMs) {
 // METİN olarak istenir (aynı adresler), yalnız ürün kartları ayrılır, kartlar o sekmenin gövdesine konur ve motorun kendi okuyucusu (aramaSayfasiniOku) okur.
 // Pandora'da ("tur": "liste") site her sayfada bütün listeyi zaten tek istekle indiriyor; aynı istek bir kez yapılır, kart sitenin kart düzeniyle kurulur.
 // Kanıt [KANITLI Mac 23.12.2026, belgeler/durum-ayrinti.md "Ana 96"]. iPad'de GÖRÜLMEDİ. Dost'taki hafifYukle ile farkı (Kural 9): o bir sayfayı olduğu gibi kurar; bu çok sayfanın kartlarını birleştirir.
+// 23.2 (Ana 106) · D&R: kurallar.json toplu.ekSirali = listeyi sitenin «En Düşük Fiyat» sırasıyla 1. SAYFADAN okur (açılan sayfa «Önerilen» sırasındadır, onun ilanları da kalır). Neden [KANITLI Mac 24.12.2026,
+// sinama-kayitlari/mac-ana106]: «Önerilen» sırada sunucular eşit ilanları farklı diziyor, sayfalar kayıyor (Nutuk 296 → 260 tekil, ilgili 74 → 58); fiyat sırasında aynı dakikalarda 296/296. Fiyat sırasında kalan küçük kayma,
+// ürün sayısı ötekilerden farklı yazan sayfadan geliyor (bulut 24.12: 294 yazan 7. sayfa → 2 tekrar): "yinele" o sayfaları bir kez yeniden ister (en çok N sayfa). Yanıt vermeyen sayfa da bir kez yinelenir.
+// "sayiSart": sitenin yazdığı sayı okunamazsa toplu okuma yapılmaz, eski yol sürer. Liste "ust" sayfayı aşıyorsa fiyat sırası KULLANILMAZ (ilgili ilanlar sona düşebilir); «Önerilen» sırada ilk "ust" sayfa okunur.
 // Durma: sunucu 404 ya da kartsız sayfa (liste bitti) · "varYazi" sayfada yok (n11 liste bitince BAŞKA aramanın ürünlerini gösteriyor) · 403/429 → ENGEL, ısrar yok · süre · üst sınır.
 function topluBaslat(c) {
   try {
@@ -4154,39 +4178,52 @@ function topluBaslat(c) {
       };
       y.send(fd); return 'basladi';
     }
-    var sonuc = {}, sira = 2, acilan = 1, bosta = c.esz || 2, bas = Date.now(), topRe = c.toplam ? new RegExp(c.toplam) : null, cp = new DOMParser();
+    var ilkNo = c.bastan ? 1 : 2, denendi = {}; o.say = {}; // 23.2
+    var sonuc = {}, sira = ilkNo, acilan = ilkNo - 1, bosta = c.esz || 2, bas = Date.now(), topRe = c.toplam ? new RegExp(c.toplam) : null, cp = new DOMParser();
     // 1. sayfanın kendi kodunda toplam yazıyorsa ve hepsi 1. sayfaya sığıyorsa hiç istek yapılmaz ("varYazi" 1. sayfada yoksa sayıya güvenilmez)
     var ilkKod = document.documentElement.innerHTML, ilkT = topRe && (!c.varYazi || ilkKod.indexOf(c.varYazi) >= 0) ? ilkKod.match(topRe) : null; ilkKod = '';
     if (ilkT) { o.toplam = parseInt(ilkT[1].replace(/\D/g, ''), 10) || -1; if (o.toplam > 0 && c.boy > 0 && o.toplam <= c.boy) { o.sonNo = 1; o.son = 'sitenin yazdığı ' + o.toplam + ' ürün tek sayfada'; bitir('bitti'); return 'basladi'; } }
+    if (c.toplamIlk > 0) o.toplam = c.toplamIlk; // 23.2
+    // 23.2: sayfaların çoğundan farklı ürün sayısı yazan sayfa başka bir sunucu kopyasından gelmiştir; bir kez yeniden istenir, çoğunlukla aynı sayıyı yazarsa yerine konur
+    var yineleBasla = function (soz) {
+      if (!c.yinele) return false;
+      var adet = {}, enCok = 0, liste = [], p; for (p in o.say) adet[o.say[p]] = (adet[o.say[p]] || 0) + 1;
+      for (p in adet) if (!enCok || adet[p] > adet[enCok] || (adet[p] === adet[enCok] && +p > enCok)) enCok = +p;
+      for (p in o.say) if (o.say[p] !== enCok) liste.push(+p);
+      o.yinelenen = []; if (!liste.length) return false; if (liste.length > c.yinele || Date.now() - bas > c.sureMs) { o.yineleKalan = liste.length; return false; }
+      var kalan = liste.length; o.istek += kalan;
+      liste.forEach(function (n) { iste(n, function (z) {
+        var iyi = z.kod === 200 && z.kart.length > 0 && z.toplam === enCok; o.yinelenen.push({ n: n, eski: o.say[n], yeni: z.toplam, iyi: iyi });
+        if (iyi && o.d === 'suruyor') { o.kart[n] = z.kart; o.sayfa[n] = z.kart.length; }
+        if (z.kod === 403 || z.kod === 429) { o.engel = 'sayfa ' + n + ' (yineleme): sunucu kodu ' + z.kod; o.kod = z.kod; }
+        if (--kalan === 0) { o.son = soz; bitir('bitti'); }
+      }); });
+      return true;
+    };
     var isle = function () {
       while (o.d === 'suruyor' && sonuc[sira]) {
+        if (c.yinele && !denendi[sira] && (sonuc[sira].kod === 0 || sonuc[sira].kod >= 500)) { denendi[sira] = 1; o.istek++; (function (n) { delete sonuc[n]; iste(n, function (z) { sonuc[n] = z; o.sureler.push(z.ms); isle(); }); })(sira); return; } // 23.2
         var z = sonuc[sira], n = sira; delete sonuc[sira]; sira++;
         if (z.kod === 403 || z.kod === 429) { o.engel = 'sayfa ' + n + ': sunucu kodu ' + z.kod; o.kod = z.kod; return bitir('bitti'); }
         if (z.kod === 404 && c.son404 && n > 2) { o.son = 'sayfa ' + n + ' yok (sunucu 404)'; return bitir('bitti'); }
-        if (z.kod !== 200) { o.kod = z.kod; return bitir(n === 2 ? 'olmadi' : 'yarim', 'sayfa ' + n + ': ' + (z.hata || 'sunucu kodu ' + z.kod)); }
-        if (z.baska || !z.kart.length) { if (n === 2) return bitir('olmadi', z.baska ? 'sayfa 2 bu aramanın sayfası değil' : 'sayfa 2 metninde kart yok (' + z.harf + ' harf)');
+        if (z.kod !== 200) { o.kod = z.kod; return bitir(n === ilkNo ? 'olmadi' : 'yarim', 'sayfa ' + n + ': ' + (z.hata || 'sunucu kodu ' + z.kod)); }
+        if (z.baska || !z.kart.length) { if (n === ilkNo) return bitir('olmadi', z.baska ? 'sayfa ' + n + ' bu aramanın sayfası değil' : 'sayfa ' + n + ' metninde kart yok (' + z.harf + ' harf)');
           // 22.96 (denetçi 3): ürün kartı hiç olmayan 200 sayfası ("Bir saniye" / engel sayfası olabilir) liste sonu sayılmaz
           if (!(z.baska && z.urunVar)) return bitir('yarim', 'sayfa ' + n + ': yanıt geldi ama ürün kartı yok, liste sonu görülmedi');
           o.son = 'sayfa ' + n + (z.baska ? ' başka aramanın ürünleri' : ' boş'); return bitir('bitti'); }
-        if (z.toplam > 0) o.toplam = z.toplam;
-        if (n === 2 && c.boy > 0 && z.kart.length < c.boy && o.toplam > 2 * c.boy) c.boy = z.kart.length; // site bu cihazda daha az kartlı sayfa veriyorsa son sayfa ona göre hesaplanır
+        if (z.toplam > 0) { o.toplam = c.yinele ? Math.max(o.toplam, z.toplam) : z.toplam; o.say[n] = z.toplam; }
+        if (n === ilkNo && c.boy > 0 && z.kart.length < c.boy && o.toplam > 2 * c.boy) c.boy = z.kart.length; // site bu cihazda daha az kartlı sayfa veriyorsa son sayfa ona göre hesaplanır
         o.sayfa[n] = z.kart.length; o.kart[n] = z.kart; o.hazir = n; o.sonNo = n; o.harf += z.harf;
         // sitenin yazdığı sayıya sayfa sayısı yettiyse sonraki sayfa (liste dışı) istenmez
-        if (o.toplam > 0 && c.boy > 0 && n >= Math.ceil(o.toplam / c.boy)) { o.son = 'sitenin yazdığı ' + o.toplam + ' ürünün son sayfası (' + n + ')'; return bitir('bitti'); }
+        if (o.toplam > 0 && c.boy > 0 && n >= Math.ceil(o.toplam / c.boy)) { var sonSoz = 'sitenin yazdığı ' + o.toplam + ' ürünün son sayfası (' + n + ')'; if (yineleBasla(sonSoz)) return; o.son = sonSoz; return bitir('bitti'); }
         if (n >= c.ust) return bitir('ust', 'istek sınırı (' + (c.ust - 1) + ' ek sayfa)');
       }
     };
-    var ac = function () {
-      if (o.d !== 'suruyor' || o.dur) return;
-      if (Date.now() - bas > c.sureMs) return bitir('sure', 'süre bütçesi');
-      var enSon = o.toplam > 0 && c.boy > 0 ? Math.min(c.ust, Math.ceil(o.toplam / c.boy)) : c.ust;
-      while (bosta > 0 && acilan < enSon && acilan < sira + 4) {
-        bosta--; acilan++; o.istek++;
-        (function (n) {
+    var iste = function (n, son) { // bir sayfayı metin olarak ister, kartlarını ayırır; sonucu son({kod, kart, toplam, …}) ile verir
           var x = new XMLHttpRequest(), t = Date.now(); x.open('GET', c.adres + c.ek.replace('{n}', n), true); x.timeout = 15000;
           try { x.setRequestHeader('Accept', 'text/html,application/xhtml+xml'); } catch (e) { }
-          var son = function (z) { sonuc[n] = z; o.sureler.push(Date.now() - t); isle(); setTimeout(function () { bosta++; ac(); }, c.aralik || 300); };
-          x.onerror = function () { son({ kod: 0, hata: 'istek hatası' }); }; x.ontimeout = function () { son({ kod: 0, hata: '15 sn yanıt yok' }); }; x.onabort = function () { son({ kod: 0, hata: 'istek kesildi' }); };
+          var ver = function (z) { z.ms = Date.now() - t; if (!z.kart) z.kart = []; son(z); };
+          x.onerror = function () { ver({ kod: 0, hata: 'istek hatası' }); }; x.ontimeout = function () { ver({ kod: 0, hata: '15 sn yanıt yok' }); }; x.onabort = function () { ver({ kod: 0, hata: 'istek kesildi' }); };
           x.onload = function () {
             try {
               var m = String(x.responseText || ''), z = { kod: x.status, harf: m.length, kart: [], toplam: -1, baska: false };
@@ -4195,10 +4232,19 @@ function topluBaslat(c) {
                 z.baska = !!c.varYazi && m.indexOf(c.varYazi) < 0;
                 var b = cp.parseFromString(m, 'text/html'), k = b.querySelectorAll(c.kart); z.urunVar = k.length > 0; if (!z.baska) { for (var i = 0; i < k.length; i++) z.kart.push(k[i].outerHTML.replace(/<svg\b[\s\S]*?<\/svg>/gi, '').replace(/<(img|source|link)\b[^>]*>/gi, '').replace(/\sstyle="[^"]*"/gi, '')); }
               }
-              son(z);
-            } catch (e) { son({ kod: 0, hata: 'metin okunamadı: ' + String(e).slice(0, 50) }); }
+              ver(z);
+            } catch (e) { ver({ kod: 0, hata: 'metin okunamadı: ' + String(e).slice(0, 50) }); }
           };
           x.send();
+    };
+    var ac = function () {
+      if (o.d !== 'suruyor' || o.dur) return;
+      if (Date.now() - bas > c.sureMs) return bitir('sure', 'süre bütçesi');
+      var enSon = o.toplam > 0 && c.boy > 0 ? Math.min(c.ust, Math.ceil(o.toplam / c.boy)) : c.ust;
+      while (bosta > 0 && acilan < enSon && acilan < sira + 4) {
+        bosta--; acilan++; o.istek++;
+        (function (n) {
+          iste(n, function (z) { sonuc[n] = z; o.sureler.push(z.ms); isle(); setTimeout(function () { bosta++; ac(); }, c.aralik || 300); });
         })(acilan);
       }
     };
@@ -4215,20 +4261,24 @@ function topluKur(bas, son) {
   } catch (e) { return 'hata: ' + String(e).slice(0, 60); }
 }
 // Döner: true = sayfa gezme bu yolla yapıldı (r.kapsam* yazıldı) · false = hiçbir şey alınamadı, eski yol (sekmeyle sayfa gezme) sürer.
-async function topluOku(k, sorgu, r, son, wv, sureMs) {
-  const g = k.toplu, z = r.toplu = { ok: false, neden: "", okunan: 0, yeni: 0, parti: 0, sn: 0, o: null }, t0 = Date.now(), boy = g.boy || (son.items || []).length;
+async function topluOku(k, sorgu, r, son, wv, sureMs, enCokSayfa) { // enCokSayfa (23.2): yalnız ilk N sayfa, «Önerilen» sırada (kurallar.json ilgiliYokDur)
+  const g = k.toplu, z = r.toplu = { ok: false, neden: "", okunan: 0, yeni: 0, parti: 0, sn: 0, o: null }, t0 = Date.now(), yazilan = son.sonucSayisi > 0 && !son.sonucEnAz ? son.sonucSayisi : 0;
+  // 23.2: sayfa boyu "sayiSart" olan sitede (D&R) açılan sayfadaki kart sayısından alınır; site sayfa boyunu değiştirirse (40 → 24) sayfa sayısı yanlış hesaplanıp liste yarıda kalmasın
+  const boy = g.sayiSart && son.kartKurali > 0 && yazilan > son.kartKurali ? son.kartKurali : g.boy || (son.items || []).length;
+  const sirali = z.sirali = !!(g.ekSirali && !enCokSayfa && yazilan && Math.ceil(yazilan / boy) <= (g.ust || 60)); // 23.2
   const sor = (js, ms) => Promise.race([Promise.resolve().then(() => wv.calistir(js)), bekle(ms || 5000).then(() => YANIT_YOK)]).catch(e => "hata: " + String(e).slice(0, 60));
   const olmadi = n => { z.neden = n; z.sn = Math.round((Date.now() - t0) / 100) / 10; return false; };
-  const c = { adres: r.adres, ek: k.sayfaEk, tur: g.tur || "", liste: g.liste || "", kart: (k.kart && k.kart.kap) || "", ust: g.ust || 60, esz: g.esz || 2, aralik: g.aralik || 300, boy, toplam: g.toplam || "", varYazi: g.varYazi || "", son404: !!g.son404, sureMs };
+  if (g.sayiSart && !yazilan) return olmadi("sitenin yazdığı ürün sayısı okunamadı"); // 23.2
+  const c = { bastan: sirali, yinele: g.yinele || 0, toplamIlk: g.sayiSart ? yazilan : 0, adres: r.adres, ek: sirali ? g.ekSirali : k.sayfaEk, tur: g.tur || "", liste: g.liste || "", kart: (k.kart && k.kart.kap) || "", ust: enCokSayfa || g.ust || 60, esz: g.esz || 2, aralik: g.aralik || 300, boy, toplam: g.toplam || "", varYazi: g.varYazi || "", son404: !!g.son404, sureMs };
   const b = await sor("(" + topluBaslat.toString() + ")(" + JSON.stringify(c) + ")");
   if (b !== "basladi") return olmadi(b === YANIT_YOK ? "sekme betiğe yanıt vermedi" : String(b).slice(0, 100));
   const anahtar = u => urunAnahtari(u), liste = g.tur === "liste", ilkSayi = (son.items || []).length, parti = liste ? 1 : (g.parti || 10);
   const varA = new Set((son.items || []).map(anahtar)), fz = new Set(son.fiyatsizHref || []), ek = Object.assign({}, ekKural(k) || {}, { kartEnCok: 5000 });
-  let alinan = liste ? 0 : 1, yanitsiz = 0, ilgisiz = 0, birikim = [], ilkGorulen = 0, okumaHata = "", o = null;
+  let alinan = liste || sirali ? 0 : 1, yanitsiz = 0, ilgisiz = 0, birikim = [], ilkGorulen = 0, okumaHata = "", o = null;
   const ilkA = new Set(varA);
   while (!r.iptal) {
     await bekle(700);
-    const cv = await sor("(function(){try{var o=window.__kitapToplu;return o?JSON.stringify({d:o.d,hazir:o.hazir,istek:o.istek,son:o.son,neden:o.neden,engel:o.engel,kod:o.kod,toplam:o.toplam,sonNo:o.sonNo,harf:o.harf,sureler:o.sureler}):'yok'}catch(e){return 'hata'}})()");
+    const cv = await sor("(function(){try{var o=window.__kitapToplu;return o?JSON.stringify({d:o.d,hazir:o.hazir,istek:o.istek,son:o.son,neden:o.neden,engel:o.engel,kod:o.kod,toplam:o.toplam,sonNo:o.sonNo,harf:o.harf,sureler:o.sureler,yinelenen:o.yinelenen,yineleKalan:o.yineleKalan}):'yok'}catch(e){return 'hata'}})()");
     let y = null; try { y = typeof cv === "string" ? JSON.parse(cv) : null; } catch (e) { y = null; }
     if (!y) { if (++yanitsiz >= 4) { okumaHata = "sekme betiğe yanıt vermedi"; break; } continue; }
     yanitsiz = 0; o = z.o = y;
@@ -4241,7 +4291,7 @@ async function topluOku(k, sorgu, r, son, wv, sureMs) {
       const oku = await sor(aramaJS(sorgu, k.tur, k.kart, ek), 20000);
       if (!oku || oku === YANIT_YOK || typeof oku === "string" || oku.error) { okumaHata = "kartlar okunamadı (" + (oku === YANIT_YOK ? "20 sn yanıt yok" : String((oku && oku.error) || oku).slice(0, 60)) + ")"; break; }
       alinan = bit; z.parti++;
-      const it = oku.items || [], yeni = [];
+      const it = oku.items || [], yeni = [], ilkOnce = ilkGorulen;
       it.forEach(u => { const a = anahtar(u); if (ilkA.delete(a)) ilkGorulen++; if (!varA.has(a)) { varA.add(a); yeni.push(u); } });
       (oku.fiyatsizHref || []).forEach(h => { if (!fz.has(h)) { fz.add(h); if (k.kartSay) { r.fiyatsizKartEk = (r.fiyatsizKartEk || 0) + 1; z.fzYeni = (z.fzYeni || 0) + 1; } } });
       z.okunan += n; z.yeni += yeni.length; r.kutusuzEk = (r.kutusuzEk || 0) + kutusuzSay(r, son, oku);
@@ -4249,7 +4299,7 @@ async function topluOku(k, sorgu, r, son, wv, sureMs) {
       const ilg = yeni.filter(u => u.kanit !== false && !u.supheli && ilgili(u.title + " " + (u.extra || ""), sorgu)).length;
       const satir = "sayfa " + bas + (bit > bas ? "–" + bit : "") + " (toplu): " + n + " kart, " + it.length + " ürün okundu, " + yeni.length + " yeni · ilgili " + ilg + " · ilk: " + yeni.slice(0, 3).map(u => duzelt(u.title).slice(0, 28)).join(" | ");
       if (liste) { birikim = birikim.concat(yeni); r.gezi.push(satir); fzIlgiliEkle(r, oku); continue; } // liste önce 1. sayfayla karşılaştırılır (aşağıda)
-      r.gezi.push(satir); fzIlgiliEkle(r, oku); r.sayfaHamEk = (r.sayfaHamEk || 0) + it.length; r.sayfaTekrarEk = (r.sayfaTekrarEk || 0) + it.length - yeni.length;
+      r.gezi.push(satir); fzIlgiliEkle(r, oku); r.sayfaHamEk = (r.sayfaHamEk || 0) + it.length; r.sayfaTekrarEk = (r.sayfaTekrarEk || 0) + it.length - yeni.length - (sirali ? ilkGorulen - ilkOnce : 0); // 23.2: sıralı liste 1. sayfanın ilanlarını da içerir, bunlar "tekrar" değildir
       son.items = (son.items || []).concat(yeni); r.kapsamSayfa = bit;
       ilgisiz = ilg ? 0 : ilgisiz + (bit - bas + 1);
       sonucuYaz(r, son, k, sorgu); // site süre sınırında kesilirse o ana kadar okunan kalır
@@ -4281,7 +4331,8 @@ async function topluOku(k, sorgu, r, son, wv, sureMs) {
     // 22.96 (Ana 98, denetçi 2): eskiden sekmeye KONAN kart sayılıyordu; fiyatı okunamayan sayfalar ya da hep aynı sayfayı veren site "36/300 · TAM" yazdırıyordu.
     // Yalnız FARKLI ilan ve farklı fiyatsız kart sayılır; sitenin yazdığı sayı bilinmiyorsa sekmeye konan kartla karşılaştırılır.
     const gorulen = ilkSayi + (k.kartSay ? r.fiyatsizKart1 || 0 : 0) + z.yeni + (z.fzYeni || 0), beklenen = o.toplam > 0 ? o.toplam : (liste ? z.okunan : ilkSayi + z.okunan), eksik = beklenen - gorulen;
-    if (eksik > Math.max(3, beklenen * 0.05)) r.kapsamNeden = o.son + " ama okunan ilan " + gorulen + " / " + beklenen + " · BİLİNMİYOR";
+    if (sirali) r.kapsamNeden = "son sayfa (" + o.sonNo + ")"; // 23.2: D&R'ın eski hükmü (22.90, 22.97) sürer: sitenin yazdığından 1 ilan bile eksikse TAM yazılmaz; ölçülen tekrar kadarı açıklanır, kalanı BİLİNMİYOR
+    else if (eksik > Math.max(3, beklenen * 0.05)) r.kapsamNeden = o.son + " ama okunan ilan " + gorulen + " / " + beklenen + " · BİLİNMİYOR";
     else { r.kapsamNeden = o.son; r.sonBos = true; }
     r.kapsamSonSayfa = r.kapsamSayfa = liste ? 1 : o.sonNo; r.siteSonSayfa = 0;
   } else r.kapsamNeden = (o.d === "sure" ? "süre bütçesi (toplu okuma " + Math.round(sureMs / 1000) + " sn)" : o.d === "ust" ? o.neden : (o.neden || "yarıda kaldı") + " · BİLİNMİYOR");
@@ -4293,8 +4344,8 @@ async function topluOku(k, sorgu, r, son, wv, sureMs) {
 function topluSatir(r) {
   const z = r && r.toplu; if (!z) return "";
   const o = z.o || {}, s = (o.sureler || []).slice().sort((a, b) => a - b), v = x => String(Math.round(x / 100) / 10).replace(".", ",");
-  return "   toplu okuma (22.95): " + (z.ok ? (/BİLİNMİYOR|ENGEL|süre bütçesi|istek sınırı|yarıda/.test(z.sonuc || "") ? "KISMEN (" + z.sonuc + ")" : "YAPILDI") : "OLMADI (" + z.neden + ") → eski yol") + " · " + String(z.sn).replace(".", ",") + " sn · istek " + (o.istek || 0) + (s.length ? " · istek süresi orta " + v(s[s.length >> 1]) + ", en uzun " + v(s[s.length - 1]) + " sn" : "") +
-    " · kart " + z.okunan + ", yeni ilan " + z.yeni + (ds => ds && (ds.tekrar || ds.fiyatsiz || ds.adsiz) ? " · ilan olmayan kart (22.97): " + [ds.tekrar ? "aynı ilanın tekrarı " + ds.tekrar + (ds.ornek ? " (ör. " + kes(ds.ornek, 60) + ")" : "") : "", ds.fiyatsiz ? "fiyatsız " + ds.fiyatsiz : "", ds.adsiz ? "adı okunamayan " + ds.adsiz : ""].filter(Boolean).join(", ") : "")(z.dusen) + (o.toplam > 0 ? " · site " + o.toplam + " yazıyor" : "") + (o.engel ? " · ENGEL: " + o.engel : "");
+  return "   toplu okuma (22.95" + (z.sirali ? "; 23.2: fiyat sırasıyla, 1. sayfadan" : "") + "): " + (z.ok ? (/BİLİNMİYOR|ENGEL|süre bütçesi|istek sınırı|yarıda/.test(z.sonuc || "") ? "KISMEN (" + z.sonuc + ")" : "YAPILDI") : "OLMADI (" + z.neden + ") → eski yol") + " · " + String(z.sn).replace(".", ",") + " sn · istek " + (o.istek || 0) + (s.length ? " · istek süresi orta " + v(s[s.length >> 1]) + ", en uzun " + v(s[s.length - 1]) + " sn" : "") +
+    " · kart " + z.okunan + ", yeni ilan " + z.yeni + (ds => ds && (ds.tekrar || ds.fiyatsiz || ds.adsiz) ? " · ilan olmayan kart (22.97): " + [ds.tekrar ? "aynı ilanın tekrarı " + ds.tekrar + (ds.ornek ? " (ör. " + kes(ds.ornek, 60) + ")" : "") : "", ds.fiyatsiz ? "fiyatsız " + ds.fiyatsiz : "", ds.adsiz ? "adı okunamayan " + ds.adsiz : ""].filter(Boolean).join(", ") : "")(z.dusen) + (o.toplam > 0 ? " · site " + o.toplam + " yazıyor" : "") + ((o.yinelenen || []).length ? " · ürün sayısı ötekilerden farklı sayfa yeniden istendi: " + o.yinelenen.map(y => "sayfa " + y.n + " (" + y.eski + " → " + (y.yeni > 0 ? y.yeni : "okunamadı") + (y.iyi ? "" : "; eski kartlar kaldı") + ")").join(", ") : "") + (o.yineleKalan ? " · ürün sayısı farklı " + o.yineleKalan + " sayfa yeniden istenmedi" : "") + (o.engel ? " · ENGEL: " + o.engel : "");
 }
 function hafifSatir(r) {
   if (!r || !(r.hafif || []).length) return "";
@@ -4912,6 +4963,7 @@ async function akakceDetay(href, r) {
 // Kart fiyatını veren satırların HEPSİNDE "kısaltılmış/özetlenmiş" yazıyorsa ilan işaretlenir; satır bulunamazsa bir şey yapılmaz.
 function akakceSatirIzi(x, d) {
   if (!x || !d) return;
+  if (d.isbn) x.isbnSayfa = d.isbn; // 23.2: yalnız işaret taşımada (aynı ISBN) kullanılır
   const f = String(tl(x.fiyat)).replace(/\s*TL$/, "").replace(/,00$/, ""), re = /\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?(?=\s*(?:TL|₺))/;
   const l = (d.satir || []).filter(y => { const m = String(y).match(re); return m && m[0].replace(/,00$/, "") === f; });
   x.akakceSatir = l;
@@ -5243,7 +5295,7 @@ async function siteyiSina(k, sorgu, r) {
       // 22.95: sitenin yazdığı sayıyla karşılaştırmada, sayıya dahil olan fiyatsız kartlar da (kartSay) sayılır; liste bitmişken bir sayfa daha istenmesin.
       // Yalnız "kartSayTam" olan sitede (Kitapyurdu): Pandora'nın eski yolunda liste bitmeden sayı dolabiliyor, orada eski güvence (iki ardışık ilgisiz / boş sayfa) sürer (ana72 pdHepFiyatsiz).
       const fzGorulenler = () => k.kartSayTam ? (r.fiyatsizKart1 || 0) + (r.fiyatsizKartEk || 0) + bekleyenFz : 0;
-      let neden = "", istek = 0, ilgisizArdisik = 0, bekleyen = [], bekleyenSon = 0, bekleyenFz = 0, oncekiHam = (son.items || []).length; // 22.99: önceki sayfadaki ham kart sayısı
+      let ilgiliCikti = false, neden = "", istek = 0, ilgisizArdisik = 0, bekleyen = [], bekleyenSon = 0, bekleyenFz = 0, oncekiHam = (son.items || []).length; // 22.99: önceki sayfadaki ham kart sayısı
       const oncekiDolu = () => sayfaBoyu >= 10 && oncekiHam >= Math.floor(sayfaBoyu * 0.9); // kayıtlı Hepsiburada raporlarında dolu sayfa 34–36 kart
       const fzGoruldu = new Set(son.fiyatsizHref || []); // 22.65 (Ana 72, denetçi 5): yalnız fiyatsız kartlı sayfalarda aynı kart iki kez sayılmasın
       // 22.96 (Ana 98, denetçi 4): önceki sayfada sayılan fiyatsız kart yinelenince yeniden sayılıyor, toplam şişip yanlış TAM yazılıyordu (Kitapyurdu)
@@ -5254,8 +5306,17 @@ async function siteyiSina(k, sorgu, r) {
       const paralel = Math.max(1, k.sayfaParalel || AYAR.sayfaParalel || 1);
       // 22.95: toplu okuma; tamamı ilk sayfadaysa gerekmez, olmazsa (false) aşağıdaki eski yol sürer. Bütçe: sitenin süre sınırından 35 sn önce biter.
       const ilkGor = (son.items || []).length + (k.kartSay ? r.fiyatsizKart1 || 0 : 0);
-      const topluTamam = k.toplu && !(son.sonucSayisi > 0 && !son.sonucEnAz && ilkGor >= son.sonucSayisi) && await topluOku(k, sorgu, r, son, sonWv, Math.max(8000, butceTavan - (Date.now() - r.basZaman)));
+      // 23.2 (KARAR Fatih 24.12.2026, kartta seçti; Claude'un önerisi) · "ilgiliYokDur": 1 (yalnız D&R): 1. sayfada bu kitabın ilanı HİÇ yoksa 1 sayfa daha bakılır; orada da yoksa durulur. İlgili ilan varsa sonuna kadar okunur.
+      // Kural 39 sayımı: depodaki 78 D&R aramasının 6'sında 1. sayfada ilgili 0'dı, hiçbirinde sonraki sayfalardan ilgili ilan çıkmadı (Carina: 9 sayfa, 57 sn boşa).
+      const ilgiliYok = k.ilgiliYokDur > 0 && !ilgiliSayisi(son, sorgu) ? k.ilgiliYokDur : 0, topluMs = () => Math.max(8000, butceTavan - (Date.now() - r.basZaman));
+      const yokDurYaz = () => { r.kapsamNeden = "ilk " + (1 + ilgiliYok) + " sayfada ilgili ilan yok, kalan sayfalara bakılmadı"; r.ilgisizDurdu = true; };
+      let topluTamam = k.toplu && !(son.sonucSayisi > 0 && !son.sonucEnAz && ilkGor >= son.sonucSayisi) && await topluOku(k, sorgu, r, son, sonWv, topluMs(), ilgiliYok ? 1 + ilgiliYok : 0);
       if (r.iptal) return;
+      if (topluTamam && ilgiliYok && r.toplu.o && r.toplu.o.d === "ust") {
+        if (!ilgiliSayisi(son, sorgu)) yokDurYaz();
+        else { r.sayfaHamEk = r.sayfaTekrarEk = 0; topluTamam = await topluOku(k, sorgu, r, son, sonWv, topluMs()); } // 2. sayfada çıktı: baştan, sonuna kadar
+        if (r.iptal) return;
+      }
       // 22.97 (KARAR Fatih 23.12.2026 06:05) · "sonSayfayaKadar" (D&R): sitenin son sayfası biliniyorsa oraya kadar okunur (ilgisiz sayfa durdurmaz), ötesi HİÇ istenmez.
       // Neden: 22.96 iPad Nutuk'ta 5–8. sayfalarda 13 ilgili ilan vardı; son sayfadan sonraki 9. sayfanın ilgisiz 17 ürünü sayılıp "298/296 TAM" yazıldı.
       const sonNoBul = () => !k.sonSayfayaKadar ? 0 : Math.max((bag && bag.enBuyuk) || 0, r.kapsamSonSayfa || 0) > 1 ? Math.max((bag && bag.enBuyuk) || 0, r.kapsamSonSayfa || 0) : (son.sonucSayisi > 0 && !son.sonucEnAz && sayfaBoyu > 0 ? Math.ceil(son.sonucSayisi / sayfaBoyu) : 0);
@@ -5450,9 +5511,10 @@ async function siteyiSina(k, sorgu, r) {
             bekleyen = bekleyen.concat(ekS); bekleyenSon = n; bekleyenFz += fzIlkKez(sS);
             r.gezi.push("sayfa " + n + etk + ": " + itS.length + " ürün, " + ekS.length + " yeni, ilgili 0 · ilk: " + ilkB);
             if (ilgisizArdisik >= (AYAR.ilgisizDur || 2) && !sonNo) { neden = "iki ardışık sayfada ilgili ilan yok (sayfa " + (n - 1) + "–" + n + ")"; r.ilgisizDurdu = true; dur = true; break; }
+            if (ilgiliYok && !ilgiliCikti && ilgisizArdisik >= ilgiliYok) { yokDurYaz(); neden = r.kapsamNeden; dur = true; break; } // 23.2
             continue;
           }
-          ilgisizArdisik = 0;
+          ilgisizArdisik = 0; ilgiliCikti = true;
           son.items = (son.items || []).concat(bekleyen, ekS);
           r.fiyatsizKartEk = (r.fiyatsizKartEk || 0) + bekleyenFz + fzIlkKez(sS); bekleyenFz = 0; // 22.41
           bekleyen = [];
@@ -6209,11 +6271,18 @@ function kisaltmaTasi(sonuclar) {
   const oz = sonuclar && sonuclar.kisaltma; if (KISALTMA_KAPALI || !oz || oz.kapali || oz.hata) return false;
   const sorgu = sonuclar.sorgu || EK_SORGU || "", hepsi = [];
   (sonuclar || []).forEach(r => { if (r && r.k) ["ilgililer", "takimlar", "baskaOlabilir"].forEach(a => (r[a] || []).forEach(x => { if (x && x.fiyat > 0) hepsi.push({ r, x, asil: a === "ilgililer" && !x.cilt, m: baskiImzasi(x.baslik, sorgu) }); })); });
+  // 23.2 (Ana 106) · GERİ ALMA: taşınan işaretler her çağrıda kaldırılıp eldeki SON kanıtla baştan hesaplanır; sıralama sonrası açılan bir sayfa aynı baskının tam olduğunu gösterdiyse işaret geri konmaz.
+  // Kendi sayfasında kanıt bulunan ilan (işaretin yazısı değişmiştir) artık kendi işaretini taşır.
+  const onceki = new Map(), tasiSil = x => { x.kisaltmaTasindi = ""; x.kisaltmaIz = ""; x.uyarlama = false; x.uyarlamaTur = ""; x.puan -= UYARLAMA_PUAN; };
+  hepsi.forEach(t => { if (!t.x.kisaltmaTasindi) return; if (!/^başka sitede/.test(t.x.kisaltmaIz || "")) { t.x.kisaltmaTasindi = ""; return; } onceki.set(t.x, t); tasiSil(t.x); });
+  const isbnler2 = x => isbnler({ href: x.href, kart: String(x.kart || "") + " " + String(x.baslik || "") }).concat(x.isbnSayfa ? [x.isbnSayfa] : []);
+  const bakilan = new Set(), kendiIzi = t => t.asil && t.x.kisaltmaIz && !t.x.kisaltmaTasindi && !t.x.kisaltmaSozYeri && t.x.uyarlamaTur === "sayfa"; // kaynak olabilen ilan (23.1 kuralı aynı)
+  const tasi = (t, s, oi) => { t.x.kisaltmaTasindi = s.r.k.ad; t.x.kisaltmaIz = "başka sitede kısaltılmış görünen baskı (" + s.r.k.ad + " " + tl(s.x.fiyat) + " · " + s.x.kisaltmaIz + ")" + (oi ? " · aynı ISBN " + oi : ""); t.x.uyarlama = true; t.x.uyarlamaTur = "sayfa"; t.x.puan += UYARLAMA_PUAN; };
   const kaynak = new Map();
   // 23.1 (Ana 104, denetçi 2): Akakçe satır izinden gelen işaret (kisaltmaSozYeri) kaynak OLMAZ: "bu fiyatı veren satıcı başka baskı satıyor" demektir, karttaki yayınevinin baskısı kısa demek değildir.
   // Kural 39 sayımı: depodaki iPad raporlarında 22 taşımanın kaynağı Kitapseç (8) ve BKM (14); Akakçe 0.
-  hepsi.forEach(t => { if (t.asil && t.x.kisaltmaIz && !t.x.kisaltmaTasindi && !t.x.kisaltmaSozYeri && t.x.uyarlamaTur === "sayfa" && t.m.adli && t.m.cekirdek.length) { if (!kaynak.has(t.m.imza)) kaynak.set(t.m.imza, []); kaynak.get(t.m.imza).push(t); } });
-  const degisen = new Set(), kuskulu = [];
+  hepsi.forEach(t => { if (kendiIzi(t) && t.m.adli && t.m.cekirdek.length) { if (!kaynak.has(t.m.imza)) kaynak.set(t.m.imza, []); kaynak.get(t.m.imza).push(t); } });
+  const kuskulu = [];
   kaynak.forEach((ky, imza) => {
     const cek = ky[0].m.cekirdek, ayni = hepsi.filter(t => t.asil && t.m.imza === imza && t.m.adli);
     const hedef = ayni.filter(t => !t.x.uyarlama && !t.x.stokYok && !ky.some(s => s.r === t.r && s.x === t.x));
@@ -6223,7 +6292,6 @@ function kisaltmaTasi(sonuclar) {
     if (!hedef.length) return;
     // 22.99: ilanın ISBN'i (adı, kartı, adresi ya da ürün sayfası) kaynağınkiyle AYNIYSA baskı kanıtlanmıştır: fiyat kuşkusu aranmaz ve fiyatı öteki ilanlar için de kuşku yaratmaz. Öteki kuşkular
     // (yayınevinin başka baskısı, sayfası uzun aynı adlı ilan) sürer. Neden [KANITLI iPad 22.98 Nutuk]: Akakçe 97,04 TL Yuva, kaynak Kitapseç 48,00 TL ile aynı ISBN (9789755178202) ama 2 kat sınırına (96,00) 1,04 TL'yle takıldı.
-    const isbnler2 = x => isbnler({ href: x.href, kart: String(x.kart || "") + " " + String(x.baslik || "") }).concat(x.isbnSayfa ? [x.isbnSayfa] : []);
     const kyIsbn = new Set([].concat(...ky.map(t => isbnler2(t.x)))), ortakIsbn = t => kyIsbn.size ? isbnler2(t.x).find(i => kyIsbn.has(i)) || "" : "";
     const enPahali = Math.max(...ky.map(t => t.x.fiyat)), kyS = ky.map(t => t.x.sayfaSayisi).filter(Boolean);
     const baska = hepsi.find(t => t.m.imza !== imza && cek.every(w => t.m.imza.split(" ").includes(w)) && (t.x.cilt || !t.asil && t.x.ciltTakim || t.m.baski.join(" ") !== ky[0].m.baski.join(" ")));
@@ -6232,13 +6300,29 @@ function kisaltmaTasi(sonuclar) {
     const kuskuAd = baska ? "yayınevinin başka baskısı da görünüyor: \"" + kes(baska.x.baslik, 45) + "\" " + baska.r.k.ad : uyumlu ? "aynı adlı ilanın sayfası kısa değil: " + uyumlu.r.k.ad + " " + (uyumlu.x.sayfaSayisi || "?") + " sayfa" : "", kusku = kuskuAd || (pahali ? "aynı adla çok daha pahalı ilan var: " + tl(pahali.x.fiyat) + " " + pahali.r.k.ad : "");
     const s = ky.slice().sort((a, b) => a.x.fiyat - b.x.fiyat)[0];
     hedef.forEach(t => {
+      bakilan.add(t.x);
       const oi = ortakIsbn(t), ks = oi ? kuskuAd : kusku || (t.x.fiyat > enPahali * TASI_FIYAT ? "kaynağın 2 katından pahalı (" + tl(enPahali) + ")" : "");
       if (ks) { kuskulu.push(tl(t.x.fiyat) + " " + t.r.k.ad + " \"" + kes(t.x.baslik, 40) + "\" (" + ks + ")"); return; }
-      t.x.kisaltmaTasindi = s.r.k.ad; t.x.kisaltmaIz = "başka sitede kısaltılmış görünen baskı (" + s.r.k.ad + " " + tl(s.x.fiyat) + " · " + s.x.kisaltmaIz + ")" + (oi ? " · aynı ISBN " + oi : "");
-      t.x.uyarlama = true; t.x.uyarlamaTur = "sayfa"; t.x.puan += UYARLAMA_PUAN; degisen.add(t.r);
+      tasi(t, s, oi);
+    });
+  });
+  // 23.2 (Ana 106) · ISBN İLE TAŞIMA: başlıkta yayınevi yazmayan ilanlar («Günümüz Türkçesiyle Nutuk») ad + yayınevi yolunda ne kaynak ne hedef olabiliyordu. İki ilanın da TEK ISBN'i varsa ve aynıysa baskı aynıdır; ad ve
+  // fiyat aranmaz. Neden [KANITLI Mac 24.12.2026]: YKY 9789750842955 (Kitapyurdu, BKM, Dost, Pandora: 232 sayfa) D&R'da işaretli, Amazon ve Akakçe'de 97,35 TL ile işaretsiz en ucuzdu.
+  // Yukarıdaki yolda bakılıp kuşkulu bulunan ilana burada dokunulmaz (eski güvence sürer). Aynı ISBN'in sayfası bir yerde uzun okunduysa ya da Akakçe satıcı satırı «tam metin» diyorsa taşınmaz.
+  const tekIsbn = x => { const l = [...new Set(isbnler2(x))]; return l.length === 1 ? l[0] : ""; }, isbnGrup = new Map();
+  hepsi.forEach(t => { const i = t.asil ? tekIsbn(t.x) : ""; if (i) { if (!isbnGrup.has(i)) isbnGrup.set(i, []); isbnGrup.get(i).push(t); } });
+  isbnGrup.forEach((g, i) => {
+    const ky = g.filter(kendiIzi).sort((a, b) => a.x.fiyat - b.x.fiyat), hedef = g.filter(t => !t.x.uyarlama && !t.x.stokYok && !bakilan.has(t.x)); if (!ky.length || !hedef.length) return;
+    const uzun = g.find(t => t.x.kisaltmaKalkti || t.x.kisaltmaSozYok || (KISALTMA_R && t.x.sayfaSayisi >= KISALTMA_R * KISALTMA_UYUM));
+    hedef.forEach(t => {
+      const tamSatir = (t.x.akakceSatir || []).some(y => /tam metin|kısaltılmam|eksiksiz/i.test(y));
+      if (uzun || tamSatir) { kuskulu.push(tl(t.x.fiyat) + " " + t.r.k.ad + " \"" + kes(t.x.baslik, 40) + "\" (aynı ISBN " + i + ", ama " + (uzun ? uzun.r.k.ad + " " + (uzun.x.sayfaSayisi || "?") + " sayfa: tam baskı olabilir" : "satıcı satırı «tam metin» diyor") + ")"); return; }
+      tasi(t, ky[0], i);
     });
   });
   oz.kuskulu = kuskulu;
+  const degisen = new Set(); oz.geriAlinan = oz.geriAlinan || [];
+  hepsi.forEach(t => { const once = onceki.has(t.x), simdi = !!t.x.kisaltmaTasindi; if (once !== simdi) degisen.add(t.r); if (once && !simdi) oz.geriAlinan.push(tl(t.x.fiyat) + " " + t.r.k.ad + " \"" + kes(t.x.baslik, 40) + "\""); });
   degisen.forEach(r => r.ilgililer.sort((a, b) => a.puan - b.puan || a.fiyat - b.fiyat));
   return degisen.size > 0;
 }
@@ -6273,7 +6357,7 @@ function kisaltmaTasiSatiri(sonuclar) {
   const oz = sonuclar && sonuclar.kisaltma; if (!oz || oz.kapali || oz.hata) return "";
   const l = kisaltmaListe(sonuclar).filter(t => t.x.kisaltmaTasindi).sort((a, b) => a.x.fiyat - b.x.fiyat), q = oz.kuskulu || [];
   return "KISALTMA İŞARETİ TAŞIMA (22.97): " + l.length + " ilana taşındı" + (l.length ? ": " + l.slice(0, 12).map(t => tl(t.x.fiyat) + " " + t.r.k.ad + " \"" + kes(t.x.baslik, 45) + "\" ← " + t.x.kisaltmaIz).join(" | ") + (l.length > 12 ? " | +" + (l.length - 12) + " ilan" : "") : "") +
-    " · kuşku yüzünden taşınmadı " + q.length + (q.length ? ": " + q.slice(0, 6).join(" | ") + (q.length > 6 ? " | +" + (q.length - 6) : "") : "");
+    " · kuşku yüzünden taşınmadı " + q.length + (q.length ? ": " + q.slice(0, 6).join(" | ") + (q.length > 6 ? " | +" + (q.length - 6) : "") : "") + ((oz.geriAlinan || []).length ? " · geri alınan (23.2) " + oz.geriAlinan.length + ": " + oz.geriAlinan.slice(0, 6).join(" | ") : "");
 }
 // 22.79 (denetçi bulgu 6): sıralama sonrası stok denetimi sayfa üst sınırına (STOK_SIRA_UST) varıp sınanmamış ilan kaldıysa raporda söyler (davranış değişmez).
 function stokUstSinirSatiri(sonuclar) {
@@ -6990,7 +7074,7 @@ function kisaSatir(r) {
   if (r.stokKontrol.length) s += " · stok sırası: " + stokSirasi(r);
   if (r.akakce) s += " · Akakçe ürün sayfası " + (r.akakce.satir || []).length + " satıcı satırı";
   // 22.34 (Ana 43): yalnız yeni ilan getiren sayfalar sayılır (eskiden başarısız deneme de sayılıyordu: Sahafta "1 ek sayfa okundu", tek sayfa)
-  const ekOkunan = r.toplu && r.toplu.ok && r.toplu.o && r.k.toplu.tur !== "liste" ? Math.max(0, r.toplu.o.sonNo - 1) : r.gezi.filter(x => /ürün okundu, [1-9]\d* yeni(?: ·|$)/.test(x)).length; // 22.35: satır sonuna "· ilgili N · ilk: …" eklendi
+  const ekOkunan = r.toplu && r.toplu.ok && r.toplu.o && r.k.toplu.tur !== "liste" ? Math.max(0, r.toplu.o.sonNo - (r.toplu.sirali ? 0 : 1)) : r.gezi.filter(x => /ürün okundu, [1-9]\d* yeni(?: ·|$)/.test(x)).length; // 22.35: satır sonuna "· ilgili N · ilk: …" eklendi
   if (ekOkunan) s += " · " + ekOkunan + " ek sayfa okundu";
   // Sürüm 21.4: sahaf ilanında kondisyon okunamadıysa kartın yazısı eklenir (gerçek sitede kondisyonun nasıl yazıldığını görmek için).
   // Sürüm 21.6: kuralında "kondisyonKartta": false olan sitede (Kitantik: kondisyon yalnız ürün sayfasında) bu uyarı yazılmaz.
@@ -7029,7 +7113,7 @@ function kapsamSatiri(r) {
   const kutusuz = (r.kutusuz1 || 0) + (r.kutusuzEk || 0), kutusuzCok = kutusuz > 0; // fiyatı olduğu bilinen ama okunmayan kart varsa pay tanınmaz
   const atlandi = (r.atlananSayfa || []).length > 0 && !(yazan > 0 && !r.sonucEnAz); // 22.97: sayfa atlandıysa ve site sayı yazmıyorsa TAM denmez
   // 22.98: site sayfalarında yazdığından az kart gösteriyor olabilir [KANITLI Mac + iPad 24.12.2026: n11 Sefiller 80 yazıyor, 4 sayfada 77 kart; Nutuk 163 yazıyor, 161 kart]. Gelen bütün kartlar sayıldığı için fark bizim kaybımız değildir.
-  const azKart = r.toplu && r.toplu.o && r.toplu.o.toplam > 0 && r.toplu.ilkKart > 0 && !r.k.kartSay && yazan > 0 && !r.sonucEnAz ? Math.max(0, yazan - r.toplu.ilkKart - r.toplu.okunan) : 0;
+  const azKart = r.toplu && r.toplu.o && r.toplu.o.toplam > 0 && r.toplu.ilkKart > 0 && !r.k.kartSay && yazan > 0 && !r.sonucEnAz ? Math.max(0, yazan - (r.toplu.sirali ? 0 : r.toplu.ilkKart) - r.toplu.okunan) : 0;
   const listeBitti = r.sonBos || (r.k.sonSayfayaKadar && /^son sayfa/.test(r.kapsamNeden || ""));
   const tam = !kutusuzCok && !atlandi && !sinirdaDurdu && !ayBilinmez && !eksikSayi && !sonEksik && !r.yokDarBilinmez && !r.ilgisizDurdu && !r.yedekYol && !/BİLİNMİYOR/.test(r.kapsamNeden || "") && (r.k.kapsamBilinmez ? false : ((yazan > 0 && okunanK >= yazan && !r.sonucEnAz) || yazan === 0 || (oneri && yokOneri) || r.sonBos || (sonS > 0 && oS >= sonS) || (!r.sonucEnAz && /^tek sayfa|^son sayfa|sitenin yazdığı kadar/.test(r.kapsamNeden || ""))));
   const e = r.eser;
@@ -7535,7 +7619,7 @@ async function siteleriSina(sorgu, secenek) {
 }
 
 return { SURUM, oturumSupheli, siteleriSina, kompaktRapor, raporMetni, raporSayfasi, renk, RENK_ADI, sayacYap, altDurum, baglantiOzeti, yapiSuphesi,
-  _sinama: { ilgili, kesmeliSozler, yazarKartta, adayYazarTam, yazarYakinlari, yazarYazimBul, yazarYazimSatiri, kisaltmaTumSatiri, topluSatir, topluOku, akakceDetay, stokOku, bosCevapMi, takimMinCilt, takimFiyatSuphe, ciltGruplariSatir, adresYazimAdayi, adresYazimOku, adresYazimDogrula, adresYazimSatir, harfFarki1, eserSaticilari, kanitsizTani, kanitsizTaniSatir, tekrarAyikla, tekrarNotu, aramaSayfasiMi, sureDokumSatir, yukleOlcSatir, sayfaYukleOlc, hafifYukle, hafifSatir, siralamaTeshSatir, siralaTiklaSatirlari, siralaTiklaSon, siralamaTiklaDene, siralamaAc, siralamaGorunen, siralamaMetinleri, siralamaFark, sayfaKartSatirlari, yolOz, siralamaSec, ayniFiyatYolSatir, siralamaSecenekleri, siralamaMenusu, ucuz5Satir, urunSayfaTani, urunSayfaTaniYap, urunTaniSatir, urunYazariDogrula, urunYazariOku, sapmaDenetimi, normalAnahtar, acilisSatiri, satisDisi, kisaSatir, kapsamSatiri, anaYolGerekli, yazarsizDegerlendir, yazarOyla, yazarEkAdayi, yazarOyuEkHesapla,  yazarAdayiKartta, yazarMetniBul, baskaYazarKarari, sesUrunuMu, sonucuIsle, uyumBul, ilgisizNeden, ilgisizAyrinti, fiyatDenetle, stokTamamla, gorunenler, urunSayfasiniOku, dogrulanamadiNotu, dereceNedeni, cezaNedeni, numarasizSorgu, zayifUcuzSatir, onekSinifla, takimMi, yazarAdresSozu, teklifListesiOku, yazarSayfasiOku, aramaSayfasiniOku, yazarAyarla: y => { AKTIF_YAZAR = String(y || "").trim(); }, ciltBul, sorguCilt, baglacliYazar, takimAyarla: (v, n) => { ARANAN_TAKIM = !!v; ARANAN_TAKIM_SON = n || 0; }, ciltGruplariSatir, tamBaglanti, ucuzDogrula, setKarisikMi, uyarlamaUcuzlar, cezaNedeni, yuklenmemisMi, kisaltmaOku, akakceSatirIzi, kisaltmaDenetle, kisaltmaTasi, kisaltmaTasiSatiri, baskiImzasi, akakceIlk, kutusuzSay, kisaltmaUygula, kisaltmaOlcu, kisaltmaSatiri, stokUstSinirSatiri, sayfalarMetni, sekmeleriBosalt, urunBilgisiAl, stokOku, kompaktRapor, ozOncelikAyarla: v => { KISALTMA_SOZ_SAYFA_ONCELIK = !!v; } } };
+  _sinama: { ilgili, kesmeliSozler, yazarKartta, adayYazarTam, yazarYakinlari, yazarYazimBul, yazarYazimSatiri, kisaltmaTumSatiri, topluSatir, topluOku, akakceDetay, akakceSaticilarMetni: () => "(" + akakceSaticilar.toString() + ")()", stokOku, bosCevapMi, takimMinCilt, takimFiyatSuphe, ciltGruplariSatir, adresYazimAdayi, adresYazimOku, adresYazimDogrula, adresYazimSatir, harfFarki1, eserSaticilari, kanitsizTani, kanitsizTaniSatir, tekrarAyikla, tekrarNotu, aramaSayfasiMi, sureDokumSatir, yukleOlcSatir, sayfaYukleOlc, hafifYukle, hafifSatir, siralamaTeshSatir, siralaTiklaSatirlari, siralaTiklaSon, siralamaTiklaDene, siralamaAc, siralamaGorunen, siralamaMetinleri, siralamaFark, sayfaKartSatirlari, yolOz, siralamaSec, ayniFiyatYolSatir, siralamaSecenekleri, siralamaMenusu, ucuz5Satir, urunSayfaTani, urunSayfaTaniYap, urunTaniSatir, urunYazariDogrula, urunYazariOku, sapmaDenetimi, normalAnahtar, acilisSatiri, satisDisi, kisaSatir, kapsamSatiri, anaYolGerekli, yazarsizDegerlendir, yazarOyla, yazarEkAdayi, yazarOyuEkHesapla,  yazarAdayiKartta, yazarMetniBul, baskaYazarKarari, sesUrunuMu, sonucuIsle, uyumBul, ilgisizNeden, ilgisizAyrinti, fiyatDenetle, stokTamamla, gorunenler, urunSayfasiniOku, dogrulanamadiNotu, dereceNedeni, cezaNedeni, numarasizSorgu, zayifUcuzSatir, onekSinifla, takimMi, yazarAdresSozu, teklifListesiOku, yazarSayfasiOku, aramaSayfasiniOku, yazarAyarla: y => { AKTIF_YAZAR = String(y || "").trim(); }, ciltBul, sorguCilt, baglacliYazar, takimAyarla: (v, n) => { ARANAN_TAKIM = !!v; ARANAN_TAKIM_SON = n || 0; }, ciltGruplariSatir, tamBaglanti, ucuzDogrula, setKarisikMi, uyarlamaUcuzlar, cezaNedeni, yuklenmemisMi, kisaltmaOku, akakceSatirIzi, kisaltmaDenetle, kisaltmaTasi, kisaltmaTasiSatiri, baskiImzasi, akakceIlk, kutusuzSay, kisaltmaUygula, kisaltmaOlcu, kisaltmaSatiri, stokUstSinirSatiri, sayfalarMetni, sekmeleriBosalt, urunBilgisiAl, stokOku, kompaktRapor, ozOncelikAyarla: v => { KISALTMA_SOZ_SAYFA_ONCELIK = !!v; } } };
 }
 if (typeof module !== "undefined" && module) module.exports = MotorKur;
 
